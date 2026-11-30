@@ -32,7 +32,11 @@
   .deadline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:30px}
   .deadline div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
   .deadline b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1}
-  .deadline span{font-size:13px;color:var(--soft)}
+  .deadline span{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+  .deadline em{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+  .deadline a{display:block;font-size:13px;color:inherit;text-decoration:none;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+  .deadline a:hover{text-decoration:underline}
+  .deadline .hoje{border-color:var(--olv);box-shadow:0 0 0 1px var(--olv) inset}
   .note{margin-top:18px;border-left:3px solid var(--alert);padding:6px 0 6px 14px;color:var(--soft);font-size:15px}
 
   nav.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:36px 0 0}
@@ -143,14 +147,15 @@
     <h1>Esteira <em>de fim de ano</em></h1>
     <p class="lede">Todas as demandas de design de fim de ano, por prioridade, com prazo e medida de cada peça. A gráfica que usamos fecha de 20/12 a 10/01, então os impressos saem primeiro.</p>
 
+    <p class="note" style="margin-top:26px"><strong>Clique em cada tarefa do prazo pra ir direto pro briefing.</strong></p>
     <div class="deadline">
-      <div><b>25/11</b><span>1ª leva finalizada (uniformes, broche, pulseira + cartão de eventos). Mandar antes pra revisão. Roleta de mesa até 26/11</span></div>
-      <div><b>27/11</b><span>Réveillon: 3 estáticos de topo + panfleto franqueado Øliver's</span></div>
-      <div><b>30/11</b><span>Natal, expansão e os 20 quadros da Região Oceânica</span></div>
-      <div><b>01/12</b><span>Réveillon: 7 estáticos de meio e fundo + 2 outdoors da Região Oceânica</span></div>
-      <div><b>05/12</b><span>Região Oceânica: estáticos, giveaway e adesivo</span></div>
-      <div><b>10/12</b><span>Região Oceânica: kit impresso de inauguração</span></div>
-      <div><b>15 a 20/12</b><span>Tudo revisado e finalizado</span></div>
+      <div class="hoje"><b>30/11</b><em>hoje</em><a href="#p1">Salão: ajustes finais de uniformes, broche, pulseira, roleta e cartão de eventos →</a><a href="#natal">Natal: todas as peças →</a></div>
+      <div><b>01/12</b><em>ter</em><a href="#outdoors">Outdoors da Região Oceânica (2) →</a><a href="#reveillon">Réveillon: meio e fundo + correção do topo →</a></div>
+      <div><b>04/12</b><em>sex</em><a href="#expansao">Expansão: base nova de estáticos →</a></div>
+      <div><b>10/12</b><em>qui</em><a href="#oceanica">Região Oceânica: quadros, adesivo, estáticos, giveaway e impressos →</a></div>
+      <div><b>12/12</b><em>sáb</em><a href="#panfleto-olv">Panfleto franqueado Øliver's →</a></div>
+      <div><b>15 a 20/12</b><a href="#reveillon">Kit da virada do Réveillon →</a><a href="#expansao">Panfletos franqueado Ogro e Temakeria →</a><span>Tudo revisado e finalizado</span></div>
+      <div><b>20/12</b><em>dom</em><span>Fechamento do ciclo e pagamento das peças</span></div>
     </div>
 
     <div class="deliv" style="--c:var(--olv);margin-top:22px">
@@ -165,25 +170,25 @@
       </table></div>
     </div>
 
-    <p class="note"><strong>Briefings:</strong> o que já tem direcionamento está nesta página. O restante chega assim: panfleto franqueado Øliver's até 23/11 · Natal e expansão até 25/11 · Réveillon (meio, fundo e kit da virada) até 26/11 · Região Oceânica até 30/11. Arquivos de marca, fotos e assets oficiais vão à parte.</p>
+    <p class="note"><strong>Briefings:</strong> tudo que já tem direcionamento está nesta página, na ordem dos prazos. Arquivos de marca, fotos e assets oficiais vão à parte.</p>
 
     <nav class="index">
-      <a href="#p1" style="--c:var(--olv)"><span class="num">01</span><span class="t">1ª leva · salão</span><span class="b">Até 25/11</span></a>
-      <a href="#reveillon" style="--c:var(--alert)"><span class="num">02</span><span class="t">Réveillon Araruama</span><span class="b">Topo até 27/11 · resto até 01/12</span></a>
-      <a href="#natal" style="--c:var(--natal)"><span class="num">03</span><span class="t">Natal</span><span class="b">Até 30/11</span></a>
-      <a href="#oceanica" style="--c:var(--olv)"><span class="num">04</span><span class="t">Região Oceânica</span><span class="b">30/11 a 10/12</span></a>
-      <a href="#outdoors" style="--c:var(--olv)"><span class="num">05</span><span class="t">Outdoors · Região Oceânica</span><span class="b">Até ter 01/12</span></a>
-      <a href="#expansao" style="--c:var(--rob)"><span class="num">06</span><span class="t">Expansão</span><span class="b">Até 30/11</span></a>
+      <a href="#p1" style="--c:var(--olv)"><span class="num">01</span><span class="t">1ª leva · salão</span><span class="b">Hoje, 30/11</span></a>
+      <a href="#natal" style="--c:var(--natal)"><span class="num">02</span><span class="t">Natal</span><span class="b">Hoje, 30/11</span></a>
+      <a href="#outdoors" style="--c:var(--olv)"><span class="num">03</span><span class="t">Outdoors · Região Oceânica</span><span class="b">Até ter 01/12</span></a>
+      <a href="#reveillon" style="--c:var(--alert)"><span class="num">04</span><span class="t">Réveillon Araruama</span><span class="b">Meio, fundo e topo até 01/12</span></a>
+      <a href="#expansao" style="--c:var(--rob)"><span class="num">05</span><span class="t">Expansão</span><span class="b">Até sex 04/12</span></a>
+      <a href="#oceanica" style="--c:var(--olv)"><span class="num">06</span><span class="t">Região Oceânica</span><span class="b">Até 10/12</span></a>
     </nav>
   </div>
 </header>
 
-<!-- 01 PRIORIDADE 1 -->
+<!-- 01 SALÃO -->
 <section class="job" id="p1" style="--c:var(--olv)">
   <div class="wrap">
     <span class="tag">Prioridade 1 · operação do salão</span>
     <h2><span class="n">01</span>1ª leva · salão e eventos</h2>
-    <span class="key hot">Finalizado até qua 25/11</span><span class="key">Roleta de mesa até qui 26/11</span><span class="key">Mandar antes pra revisão</span><span class="key">Panfleto franqueado Øliver's até 27/11</span>
+    <span class="key hot">Ajustes finalizados hoje, seg 30/11</span><span class="key">1ª leva entregue em 25/11</span><span class="key">Panfleto franqueado Øliver's até 12/12</span>
 
     <div class="grid">
       <div>
@@ -215,18 +220,18 @@
           <ul>
             <li><span class="ic">1</span><div><strong>Cartão de eventos · Temakeria Araruama</strong><span class="d">Cartão simples, com <b>fundo preto ou grafite</b>, que passe exclusividade: algo chique, de valor, de experiência. Vai ser distribuído em <b>eventos fechados com experiência de barcas de sushi</b>.</span>
               <div class="copy"><div class="h">Faça o seu evento conosco!</div><div class="s">Telefone da central (21) 99899-5452 + QR Code da central</div></div>
-              <div class="chips"><span class="chip date">Até 25/11</span><a class="chip" href="https://drive.google.com/drive/folders/1KypUADKXph5fYM4uPO4LIwyBryXiogy5?usp=sharing">Drive: fotos das barcas + QR Code</a></div></div></li>
+              <div class="chips"><span class="chip date">Final hoje, 30/11</span><a class="chip" href="https://drive.google.com/drive/folders/1KypUADKXph5fYM4uPO4LIwyBryXiogy5?usp=sharing">Drive: fotos das barcas + QR Code</a></div></div></li>
             <li><span class="ic">3</span><div><strong>Uniformes por cargo · camisa polo</strong><span class="d">Alinhado com a Clarissa em 23/11. Hoje não dá pra saber, olhando o uniforme, quem é gerente, quem é chefe de salão e quem são os demais. A ideia é <b>diferenciar por cor e por hierarquia</b>:
               <br>• <b>Gerente:</b> polo <b>cinza/chumbo</b>, com cara mais social
               <br>• <b>Demais cargos:</b> polo <b>preta</b>, com avental
               <br>• Identificação do cargo de forma <b>sutil</b>, na manga ou em outro lugar da camisa onde encaixe melhor, além da logo da Øliver's.
-              <br>Variações pra gente aprovar são bem-vindas.</span><div class="chips"><span class="chip date">Até qua 25/11</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Broche / crachá dos colaboradores</strong><span class="d">Alinhado com a Clarissa em 23/11. <b>Plaquinha de identificação com acabamento escovado</b>, prata ou dourada. <b>Fixação magnética</b>, sem furar a camisa. A <b>logo da Øliver's em um dos cantos</b>. O fornecedor <b>não grava os nomes</b>: eles entram depois, com etiqueta, então a arte precisa deixar esse espaço livre.</span><div class="chips"><span class="chip date">Até qua 25/11</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Roleta de mesa</strong><span class="d">Águia da Øliver's em preto e branco + roletinha interna com as 5 opções em cores vivas + ponteiro + base</span><div class="chips"><span class="chip date">Até qui 26/11</span><span class="chip">Arquivo pra gráfica</span><span class="chip">Mockup na mesa</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Pulseira à la carte</strong><span class="d"><b>Preta</b>, com a logo da Øliver's e algo como "à la carte" ou "experiência à la carte". Só quem é à la carte usa: sem pulseira é rodízio. Básica, de papel, igual às de festa.</span><div class="chips"><span class="chip date">Até qua 25/11</span></div></div></li>
+              <br>Variações pra gente aprovar são bem-vindas.</span><div class="chips"><span class="chip date">Final hoje, 30/11</span></div></div></li>
+            <li><span class="ic">1</span><div><strong>Broche / crachá dos colaboradores</strong><span class="d">Alinhado com a Clarissa em 23/11. <b>Plaquinha de identificação com acabamento escovado</b>, prata ou dourada. <b>Fixação magnética</b>, sem furar a camisa. A <b>logo da Øliver's em um dos cantos</b>. O fornecedor <b>não grava os nomes</b>: eles entram depois, com etiqueta, então a arte precisa deixar esse espaço livre.</span><div class="chips"><span class="chip date">Final hoje, 30/11</span></div></div></li>
+            <li><span class="ic">1</span><div><strong>Roleta de mesa</strong><span class="d">Águia da Øliver's em preto e branco + roletinha interna com as 5 opções em cores vivas + ponteiro + base</span><div class="chips"><span class="chip date">Final hoje, 30/11</span><span class="chip">Arquivo pra gráfica</span><span class="chip">Mockup na mesa</span></div></div></li>
+            <li><span class="ic">1</span><div><strong>Pulseira à la carte</strong><span class="d"><b>Preta</b>, com a logo da Øliver's e algo como "à la carte" ou "experiência à la carte". Só quem é à la carte usa: sem pulseira é rodízio. Básica, de papel, igual às de festa.</span><div class="chips"><span class="chip date">Final hoje, 30/11</span></div></div></li>
             <li><span class="ic">1</span><div><strong>Cardápio de salão impresso</strong><span class="d">A arte já está montada. Aguardamos a devolutiva dos valores e enviamos assim que possível. A carta de vinhos já foi entregue.</span><div class="chips"><span class="chip wait">Prazo a definir conforme envio do cardápio</span></div>
               <p class="note" style="margin:10px 0 0">* Apenas correção de valores e descrições de produtos.</p></div></li>
-            <li><span class="ic">1</span><div><strong>Panfleto "Seja um franqueado ROB" · Øliver's</strong><span class="d">Sai junto com a 1ª leva. O direcionamento chega até 23/11.</span><div class="chips"><span class="chip date">Até 27/11</span></div></div></li>
+            <li id="panfleto-olv"><span class="ic">1</span><div><strong>Panfleto "Seja um franqueado ROB" · Øliver's</strong><span class="d">O briefing está a caminho, montado com a Eduarda.</span><div class="chips"><span class="chip date">Até 12/12</span></div></div></li>
           </ul>
         </div>
       </div>
@@ -234,69 +239,12 @@
   </div>
 </section>
 
-<!-- 02 REVEILLON -->
-<section class="job" id="reveillon" style="--c:var(--alert)">
-  <div class="wrap">
-    <span class="tag">Prioridade 2 · Øliver's Araruama · Welcome 2027</span>
-    <h2><span class="n">02</span>Réveillon Araruama</h2>
-    <span class="key hot">Topo até sex 27/11</span><span class="key">Meio e fundo até ter 01/12</span><span class="key">Briefing de meio, fundo e kit até qui 26/11</span>
-
-    <div class="grid">
-      <div>
-        <div class="block">
-          <h3>Contexto</h3>
-          <p>Réveillon na Øliver's Araruama, 31/12, com uma <strong>experiência completa pra virada</strong>. A estratégia e a operação estão sendo fechadas, por isso a campanha começa pelo <strong>topo</strong>: peças pra despertar desejo e antecipar a data. As peças de meio e de fundo vêm depois, com mais informações. <strong>Nenhuma peça fala de valor.</strong></p>
-        </div>
-        <div class="block">
-          <h3>🎬 Mídias</h3>
-          <p><a class="chip" href="https://drive.google.com/drive/folders/1STuKEiC9GxaHz6IkLAilTcsdaWgvb8yL" target="_blank" rel="noopener">Link do Drive com vídeos do ano novo</a></p>
-          <p>Dá pra pegar os melhores frames dos vídeos pra criar os conteúdos e, se for o caso, melhorar as fotos com inteligência artificial.</p>
-        </div>
-        <div class="block">
-          <h3>Formatos dos estáticos</h3>
-          <div class="scale">
-            <div><div class="frame" style="width:64px;height:80px">4:5</div><div class="cap">Feed<br>1080 × 1350</div></div>
-            <div><div class="frame" style="width:54px;height:96px">9:16</div><div class="cap">Story<br>1080 × 1920</div></div>
-            <div><div class="frame" style="width:70px;height:70px">1:1</div><div class="cap">Quadrado<br>1080 × 1080</div></div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="deliv">
-          <h3>Entregáveis</h3>
-          <ul>
-            <li><span class="ic">3</span><div><strong>Leva 1 · topo</strong><span class="d">3 estáticos pra despertar desejo (briefing abaixo), cada um em feed, story e quadrado. Junto: capa de destaque "Réveillon" e capa de reels no mesmo visual.</span><div class="chips"><span class="chip date">Até 27/11</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
-            <li><span class="ic">7</span><div><strong>Leva 2 · meio e fundo</strong><span class="d"><b>Meio, 5 peças:</b> o que a pessoa vai viver na noite, já com chamada pra reserva. <b>Fundo, 2 peças:</b> escolha do setor e um modelo editável de escassez.</span><div class="chips"><span class="chip date">Até 01/12</span><span class="chip wait">Briefing até 26/11</span></div></div></li>
-            <li><span class="ic">2</span><div><strong>Kit da virada</strong><span class="d"><b>Bandeirola</b> "Welcome 2027" com a logo da Øliver's · <b>carta de agradecimento impressa</b>, em formato de folha ou cartinha, com o <b>cupom especial</b> dentro da própria carta</span><div class="chips"><span class="chip">Arquivo pra gráfica</span><span class="chip wait">Briefing até 26/11, se necessário</span></div></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="block">
-        <h3>Direção visual</h3>
-        <p>• <b>Tipografia:</b> Sinkin Sans como fonte principal e Baskervville só em detalhes. Pro "Welcome 2027", um lettering especial misturando a Sinkin Sans com uma cursiva que tenha clima de ano novo.<br>
-        • <b>Cores:</b> preto e off-white da Øliver's, com o dourado da virada como destaque.<br>
-        • <b>Clima:</b> noite elegante, brilho, taça, confete dourado. Frames dos vídeos do Réveillon do ano passado (link em Mídias) e fotos do salão.<br>
-        • <b>Story:</b> deixar livres o topo (uns 250 px) e a base (uns 340 px), onde entram a interface do Instagram e o sticker de link.</p>
-      </div>
-      <div class="block">
-        <h3>Leva 1 · os 3 estáticos de topo</h3>
-        <div class="copy"><div class="h">O ano que você quer começa na sua virada.</div><div class="s">Welcome 2027 by Øliver's. Em Araruama. · <b>Em breve, reservas abertas.</b></div></div>
-        <div class="copy"><div class="h">O melhor Ano Novo de Araruama.</div><div class="s">Uma noite pensada em cada detalhe. Welcome 2027 by Øliver's. · <b>Save the date. Clique pra saber mais.</b></div></div>
-        <div class="copy"><div class="h">Mais que Réveillon: uma experiência Øliver's.</div><div class="s">Uma noite com menu selecionado pra virada mais especial do ano. · <b>Em breve, mais informações.</b></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 NATAL -->
+<!-- 02 NATAL -->
 <section class="job" id="natal" style="--c:var(--natal)">
   <div class="wrap">
     <span class="tag">Natal · Øliver's, Ogro e Temakeria</span>
-    <h2><span class="n">03</span>Campanha de Natal</h2>
-    <span class="key hot">Entrega até 30/11</span><span class="key">Briefing até 25/11</span>
+    <h2><span class="n">02</span>Campanha de Natal</h2>
+    <span class="key hot">Entrega hoje, seg 30/11</span>
 
     <div class="deliv" style="margin-top:32px">
       <h3>Entregáveis</h3>
@@ -438,112 +386,11 @@
   </div>
 </section>
 
-<!-- 04 REGIÃO OCEÂNICA -->
-<section class="job" id="oceanica" style="--c:var(--olv)">
-  <div class="wrap">
-    <span class="tag">Øliver's · loja nova em Piratininga</span>
-    <h2><span class="n">04</span>Região Oceânica</h2>
-    <span class="key hot">Digitais e adesivo até 05/12</span><span class="key hot">Quadros até 30/11</span><span class="key hot">Kit impresso até 10/12</span><span class="key">Briefing até 30/11</span><span class="key">Inauguração 08/01</span>
-
-    <div class="grid">
-      <div>
-        <div class="block">
-          <h3>Contexto</h3>
-          <p>A loja de Piratininga foi reformada pra ser um <strong>restaurante familiar</strong>, com Área Kids, oliveiras e quadros nas paredes. Tudo que é impresso precisa estar <strong>dentro da loja até 04/01</strong>, quando começa o treinamento.</p>
-        </div>
-        <div class="block">
-          <h3>Quadros · 20 artes</h3>
-          <p><strong>20 artes diferentes que conversem entre si</strong>, dentro do universo da Øliver's. Base: manual da marca, manifesto, estética da marca e o arquivo da arquitetura da loja. Caminhos possíveis:</p>
-          <ul style="margin:0 0 12px;padding-left:18px;color:var(--soft);font-size:15px">
-            <li>releituras de filmes icônicos</li>
-            <li>frases e quadros na linha de Five Guys, McDonald's e outras marcas grandes</li>
-            <li>quadros interativos pro cliente</li>
-            <li>aquarelas com as paisagens das praias da Região Oceânica</li>
-            <li>quadros com frases sobre "a pizza da sua história"</li>
-          </ul>
-          <p>Tudo sempre conversando com a estética da loja. São <strong>24 quadros na loja, com 20 artes diferentes</strong>: 4 artes se repetem (escolha as mais fortes pra repetir). Tamanhos e divisão sugerida, com mais artes nos quadros maiores:</p>
-          <div class="tbl"><table>
-            <tr><th>Tamanho</th><th>Artes</th><th>Quadros</th></tr>
-            <tr><td><b>50 × 50 cm</b></td><td class="num">8</td><td class="num">10</td></tr>
-            <tr><td><b>40 × 60 cm</b></td><td class="num">7</td><td class="num">8</td></tr>
-            <tr><td><b>30 × 30 cm</b></td><td class="num">5</td><td class="num">6</td></tr>
-            <tr class="total"><td>Total</td><td class="num">20</td><td class="num">24</td></tr>
-          </table></div>
-          <p>Se no mockup outra divisão funcionar melhor nas paredes, pode ajustar, mantendo 20 artes e 24 quadros.</p>
-        </div>
-        <div class="block">
-          <h3>Medidas</h3>
-          <div class="scale">
-            <div><div class="frame" style="width:60px;height:84px">porta</div><div class="cap">Adesivo Área Kids<br>2,10 × 1,50 m*</div></div>
-            <div><div class="frame" style="width:40px;height:60px">10×15</div><div class="cap">Panfleto<br>10 × 15 cm</div></div>
-            <div><div class="frame" style="width:32px;height:45px">ímã</div><div class="cap">Ímã<br>5 × 7 ou 5 × 9 cm*</div></div>
-            <div><div class="frame" style="width:60px;height:60px">50×50</div><div class="cap">Quadros<br>50 × 50 cm</div></div>
-            <div><div class="frame" style="width:48px;height:72px">40×60</div><div class="cap">Quadros<br>40 × 60 cm</div></div>
-            <div><div class="frame" style="width:40px;height:40px">30</div><div class="cap">Quadros<br>30 × 30 cm</div></div>
-          </div>
-          <div class="scale" style="margin-top:14px">
-            <div><div class="frame" style="width:48px;height:60px">4:5</div><div class="cap">Feed<br>1080 × 1350</div></div>
-            <div><div class="frame" style="width:40px;height:72px">9:16</div><div class="cap">Story<br>1080 × 1920</div></div>
-            <div><div class="frame" style="width:54px;height:54px">1:1</div><div class="cap">Quadrado<br>1080 × 1080</div></div>
-          </div>
-          <p class="cap" style="text-align:left;margin-top:10px">* A confirmar. O cartão de retrovisor segue o gabarito que você já tem.</p>
-        </div>
-      </div>
-      <div>
-        <div class="deliv">
-          <h3>Loja</h3>
-          <ul>
-            <li><span class="ic">20</span><div><strong>Artes de quadro</strong><span class="d">20 artes diferentes que conversam entre si, em 24 quadros (ver direcionamento e divisão por tamanho ao lado)</span><div class="chips"><span class="chip date">Até 30/11</span><span class="chip">Mockup nas paredes da loja</span><span class="chip">50×50 · 40×60 · 30×30 cm</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Adesivo da porta da Área Kids</strong><span class="d">Tapa a passagem dos entregadores, pela segurança das crianças</span><div class="chips"><span class="chip date">Até 05/12</span><span class="chip wait">2,10 × 1,50 m a confirmar</span><span class="chip wait">Direcionamento a enviar</span></div></div></li>
-          </ul>
-        </div>
-        <div class="deliv">
-          <h3>Divulgação</h3>
-          <ul>
-            
-            <li><span class="ic">10</span><div><strong>Estáticos de tráfego</strong><span class="d">Pelo menos 10 estáticos, com os redimensionamentos pra feed, story e quadrado</span><div class="chips"><span class="chip date">Até 05/12</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Giveaway</strong><span class="d">Arte digital do sorteio, em carrossel de 2 a 3 telas</span><div class="chips"><span class="chip date">Até 05/12</span></div></div></li>
-            <li><span class="ic">4</span><div><strong>Kit impresso de inauguração</strong><span class="d">
-              · Cartão de retrovisor de carro (gabarito que você já tem)<br>
-              · Ímã de geladeira (5 × 7 ou 5 × 9 cm)<br>
-              · Panfleto (10 × 15 cm)<br>
-              · Arte dos brindes (aguardando definição do brinde)</span><div class="chips"><span class="chip date">Até 10/12</span><span class="chip">Arquivo pra gráfica</span></div></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="amb">
-      <h3>Direcionamento dos quadros · como a loja vai ficar</h3>
-      <p class="intro">Estas são as imagens do projeto de arquitetura da loja. Os quadros entram nas paredes de molduras que aparecem no salão e no balcão. A ideia é que as 20 artes pareçam parte do ambiente, não um elemento colado depois.</p>
-      <div class="dna" aria-label="DNA da loja">
-        <span>Verde Øliver's</span><span>Metais escuros</span><span>Madeira</span><span>Tecido listrado</span><span>Oliveiras e vegetação</span><span>Luz quente e indireta</span>
-      </div>
-      <p class="intro" style="margin-top:14px">O salão já tem bastante verde no teto e luz amarelada. Os quadros precisam respeitar essa paleta e funcionar bem com pouca luz.</p>
-
-      <div class="gallery">
-        <figure class="wide"><img src="oceanica/salao-principal.jpg" alt="Salão principal com paredes de molduras dos dois lados, oliveiras, pendentes e faixa de luz verde no teto" loading="lazy"><figcaption><b>Salão principal.</b> Paredes de molduras dos dois lados, entre as TVs. É aqui que fica a maior parte dos quadros.</figcaption></figure>
-        <figure class="tall"><img src="oceanica/parede-quadros-sofa.jpg" alt="Parede lateral do salão com composição de molduras de tamanhos variados entre as TVs" loading="lazy"><figcaption><b>Parede lateral do salão.</b> Composição de molduras em tamanhos diferentes, entre as TVs e acima da faixa de luz. Esse é o tipo de montagem que os quadros vão ter.</figcaption></figure>
-        <figure><img src="oceanica/salao-tv.jpg" alt="Vista do salão com oliveiras, divisórias metálicas e molduras nas paredes laterais" loading="lazy"><figcaption><b>Salão, vista central.</b> Oliveiras e divisórias metálicas no meio, molduras nas paredes laterais.</figcaption></figure>
-        <figure class="wide"><img src="oceanica/balcao.jpg" alt="Balcão de atendimento com a logo Øliver's e molduras na parede lateral" loading="lazy"><figcaption><b>Balcão.</b> Molduras na lateral, perto da logo. Ponto de muita visibilidade.</figcaption></figure>
-        <figure><img src="oceanica/fachada.jpg" alt="Fachada da loja com a assinatura Øliver's iluminada e varanda com vegetação" loading="lazy"><figcaption><b>Fachada.</b> A primeira leitura da loja, pra entender o clima geral.</figcaption></figure>
-        <figure><img src="oceanica/area-kids.jpg" alt="Área Kids com mesinhas, pufes verdes, estante de livros e TV" loading="lazy"><figcaption><b>Área Kids.</b> Referência também pro adesivo da porta.</figcaption></figure>
-      </div>
-
-      <div class="mock">
-        <h3>Mockup</h3>
-        <p>Conforme for fechando as artes, aplique nessas imagens (ou em foto equivalente) pra gente ver como os quadros ficam na parede, em escala real, com a luz da loja. A aprovação dos quadros vai ser feita em cima do mockup.</p>
-      </div>
-      <p class="credit">Imagens ilustrativas do projeto · ARCHIVERO</p>
-    </div>
-  </div>
-</section>
-
-<!-- 05 OUTDOORS -->
+<!-- 03 OUTDOORS -->
 <section class="job" id="outdoors" style="--c:var(--olv)">
   <div class="wrap">
     <span class="tag">Øliver's · loja nova em Piratininga</span>
-    <h2><span class="n">05</span>Outdoors · Região Oceânica</h2>
+    <h2><span class="n">03</span>Outdoors · Região Oceânica</h2>
     <span class="key hot">Entrega até ter 01/12</span><span class="key">6,95 × 2,95 m</span><span class="key">PDF · CMYK</span><span class="key">Sinkin Sans</span>
 
     <div class="block" style="margin-top:28px">
@@ -595,12 +442,69 @@
   </div>
 </section>
 
-<!-- 06 EXPANSÃO -->
+<!-- 04 REVEILLON -->
+<section class="job" id="reveillon" style="--c:var(--alert)">
+  <div class="wrap">
+    <span class="tag">Prioridade 2 · Øliver's Araruama · Welcome 2027</span>
+    <h2><span class="n">04</span>Réveillon Araruama</h2>
+    <span class="key hot">Correção do topo até ter 01/12</span><span class="key hot">Meio e fundo até ter 01/12</span><span class="key">Kit da virada de 15 a 20/12</span>
+
+    <div class="grid">
+      <div>
+        <div class="block">
+          <h3>Contexto</h3>
+          <p>Réveillon na Øliver's Araruama, 31/12, com uma <strong>experiência completa pra virada</strong>. A estratégia e a operação estão sendo fechadas, por isso a campanha começa pelo <strong>topo</strong>: peças pra despertar desejo e antecipar a data. As peças de meio e de fundo vêm depois, com mais informações. <strong>Nenhuma peça fala de valor.</strong></p>
+        </div>
+        <div class="block">
+          <h3>🎬 Mídias</h3>
+          <p><a class="chip" href="https://drive.google.com/drive/folders/1STuKEiC9GxaHz6IkLAilTcsdaWgvb8yL" target="_blank" rel="noopener">Link do Drive com vídeos do ano novo</a></p>
+          <p>Dá pra pegar os melhores frames dos vídeos pra criar os conteúdos e, se for o caso, melhorar as fotos com inteligência artificial.</p>
+        </div>
+        <div class="block">
+          <h3>Formatos dos estáticos</h3>
+          <div class="scale">
+            <div><div class="frame" style="width:64px;height:80px">4:5</div><div class="cap">Feed<br>1080 × 1350</div></div>
+            <div><div class="frame" style="width:54px;height:96px">9:16</div><div class="cap">Story<br>1080 × 1920</div></div>
+            <div><div class="frame" style="width:70px;height:70px">1:1</div><div class="cap">Quadrado<br>1080 × 1080</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="deliv">
+          <h3>Entregáveis</h3>
+          <ul>
+            <li><span class="ic">3</span><div><strong>Leva 1 · topo</strong><span class="d">3 estáticos pra despertar desejo (briefing abaixo), cada um em feed, story e quadrado. Junto: capa de destaque "Réveillon" e capa de reels no mesmo visual.</span><div class="chips"><span class="chip date">Correção até 01/12</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
+            <li><span class="ic">7</span><div><strong>Leva 2 · meio e fundo</strong><span class="d"><b>Meio, 5 peças:</b> o que a pessoa vai viver na noite, já com chamada pra reserva. <b>Fundo, 2 peças:</b> escolha do setor e um modelo editável de escassez.</span><div class="chips"><span class="chip date">Até 01/12</span></div></div></li>
+            <li><span class="ic">2</span><div><strong>Kit da virada</strong><span class="d"><b>Bandeirola</b> "Welcome 2027" com a logo da Øliver's · <b>carta de agradecimento impressa</b>, em formato de folha ou cartinha, com o <b>cupom especial</b> dentro da própria carta</span><div class="chips"><span class="chip">Arquivo pra gráfica</span><span class="chip date">De 15 a 20/12</span></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="block">
+        <h3>Direção visual</h3>
+        <p>• <b>Tipografia:</b> Sinkin Sans como fonte principal e Baskervville só em detalhes. Pro "Welcome 2027", um lettering especial misturando a Sinkin Sans com uma cursiva que tenha clima de ano novo.<br>
+        • <b>Cores:</b> preto e off-white da Øliver's, com o dourado da virada como destaque.<br>
+        • <b>Clima:</b> noite elegante, brilho, taça, confete dourado. Frames dos vídeos do Réveillon do ano passado (link em Mídias) e fotos do salão.<br>
+        • <b>Story:</b> deixar livres o topo (uns 250 px) e a base (uns 340 px), onde entram a interface do Instagram e o sticker de link.</p>
+      </div>
+      <div class="block">
+        <h3>Leva 1 · os 3 estáticos de topo</h3>
+        <div class="copy"><div class="h">O ano que você quer começa na sua virada.</div><div class="s">Welcome 2027 by Øliver's. Em Araruama. · <b>Em breve, reservas abertas.</b></div></div>
+        <div class="copy"><div class="h">O melhor Ano Novo de Araruama.</div><div class="s">Uma noite pensada em cada detalhe. Welcome 2027 by Øliver's. · <b>Save the date. Clique pra saber mais.</b></div></div>
+        <div class="copy"><div class="h">Mais que Réveillon: uma experiência Øliver's.</div><div class="s">Uma noite com menu selecionado pra virada mais especial do ano. · <b>Em breve, mais informações.</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 EXPANSÃO -->
 <section class="job" id="expansao" style="--c:var(--rob)">
   <div class="wrap">
     <span class="tag">Grupo ROB · expansão de franquias</span>
-    <h2><span class="n">06</span>Expansão</h2>
-    <span class="key hot">Entrega até 30/11</span><span class="key">Briefings até 25/11</span>
+    <h2><span class="n">05</span>Expansão</h2>
+    <span class="key hot">Estáticos até sex 04/12</span><span class="key">Panfleto franqueado Øliver's até 12/12 · Ogro e Temakeria de 15 a 20/12</span>
 
     <div class="grid">
       <div>
@@ -617,14 +521,115 @@
               · 5 da Øliver's<br>
               · 5 da Ogro Steaks<br>
               · 5 da Temakeria<br>
-              · 5 do Grupo ROB, institucionais, falando das 3 marcas</span><div class="chips"><span class="chip date">Até 30/11</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
+              · 5 do Grupo ROB, institucionais, falando das 3 marcas</span><div class="chips"><span class="chip date">Até 04/12</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
             <li><span class="ic">3</span><div><strong>Panfleto "Seja um franqueado ROB"</strong><span class="d">
-              · Øliver's (sai com a 1ª leva, até 27/11)<br>
+              · Øliver's (até 12/12)<br>
               · Ogro Steaks<br>
-              · Temakeria</span><div class="chips"><span class="chip date">Ogro e Temakeria até 30/11</span></div></div></li>
+              · Temakeria</span><div class="chips"><span class="chip date">Øliver's até 12/12</span><span class="chip date">Ogro e Temakeria de 15 a 20/12</span></div></div></li>
           </ul>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 REGIÃO OCEÂNICA -->
+<section class="job" id="oceanica" style="--c:var(--olv)">
+  <div class="wrap">
+    <span class="tag">Øliver's · loja nova em Piratininga</span>
+    <h2><span class="n">06</span>Região Oceânica</h2>
+    <span class="key hot">Tudo até 10/12: quadros, adesivo, estáticos, giveaway e impressos</span><span class="key">Inauguração 08/01</span>
+
+    <div class="grid">
+      <div>
+        <div class="block">
+          <h3>Contexto</h3>
+          <p>A loja de Piratininga foi reformada pra ser um <strong>restaurante familiar</strong>, com Área Kids, oliveiras e quadros nas paredes. Tudo que é impresso precisa estar <strong>dentro da loja até 04/01</strong>, quando começa o treinamento.</p>
+        </div>
+        <div class="block">
+          <h3>Quadros · 20 artes</h3>
+          <p><strong>20 artes diferentes que conversem entre si</strong>, dentro do universo da Øliver's. Base: manual da marca, manifesto, estética da marca e o arquivo da arquitetura da loja. Caminhos possíveis:</p>
+          <ul style="margin:0 0 12px;padding-left:18px;color:var(--soft);font-size:15px">
+            <li>releituras de filmes icônicos</li>
+            <li>frases e quadros na linha de Five Guys, McDonald's e outras marcas grandes</li>
+            <li>quadros interativos pro cliente</li>
+            <li>aquarelas com as paisagens das praias da Região Oceânica</li>
+            <li>quadros com frases sobre "a pizza da sua história"</li>
+          </ul>
+          <p>Tudo sempre conversando com a estética da loja. São <strong>24 quadros na loja, com 20 artes diferentes</strong>: 4 artes se repetem (escolha as mais fortes pra repetir). Tamanhos e divisão sugerida, com mais artes nos quadros maiores:</p>
+          <div class="tbl"><table>
+            <tr><th>Tamanho</th><th>Artes</th><th>Quadros</th></tr>
+            <tr><td><b>50 × 50 cm</b></td><td class="num">8</td><td class="num">10</td></tr>
+            <tr><td><b>40 × 60 cm</b></td><td class="num">7</td><td class="num">8</td></tr>
+            <tr><td><b>30 × 30 cm</b></td><td class="num">5</td><td class="num">6</td></tr>
+            <tr class="total"><td>Total</td><td class="num">20</td><td class="num">24</td></tr>
+          </table></div>
+          <p>Se no mockup outra divisão funcionar melhor nas paredes, pode ajustar, mantendo 20 artes e 24 quadros.</p>
+        </div>
+        <div class="block">
+          <h3>Medidas</h3>
+          <div class="scale">
+            <div><div class="frame" style="width:60px;height:84px">porta</div><div class="cap">Adesivo Área Kids<br>2,10 × 1,50 m*</div></div>
+            <div><div class="frame" style="width:40px;height:60px">10×15</div><div class="cap">Panfleto<br>10 × 15 cm</div></div>
+            <div><div class="frame" style="width:32px;height:45px">ímã</div><div class="cap">Ímã<br>5 × 7 ou 5 × 9 cm*</div></div>
+            <div><div class="frame" style="width:60px;height:60px">50×50</div><div class="cap">Quadros<br>50 × 50 cm</div></div>
+            <div><div class="frame" style="width:48px;height:72px">40×60</div><div class="cap">Quadros<br>40 × 60 cm</div></div>
+            <div><div class="frame" style="width:40px;height:40px">30</div><div class="cap">Quadros<br>30 × 30 cm</div></div>
+          </div>
+          <div class="scale" style="margin-top:14px">
+            <div><div class="frame" style="width:48px;height:60px">4:5</div><div class="cap">Feed<br>1080 × 1350</div></div>
+            <div><div class="frame" style="width:40px;height:72px">9:16</div><div class="cap">Story<br>1080 × 1920</div></div>
+            <div><div class="frame" style="width:54px;height:54px">1:1</div><div class="cap">Quadrado<br>1080 × 1080</div></div>
+          </div>
+          <p class="cap" style="text-align:left;margin-top:10px">* A confirmar. O cartão de retrovisor segue o gabarito que você já tem.</p>
+        </div>
+      </div>
+      <div>
+        <div class="deliv">
+          <h3>Loja</h3>
+          <ul>
+            <li><span class="ic">20</span><div><strong>Artes de quadro</strong><span class="d">20 artes diferentes que conversam entre si, em 24 quadros (ver direcionamento e divisão por tamanho ao lado)</span><div class="chips"><span class="chip date">Até 10/12</span><span class="chip">Mockup nas paredes da loja</span><span class="chip">50×50 · 40×60 · 30×30 cm</span></div></div></li>
+            <li><span class="ic">1</span><div><strong>Adesivo da porta da Área Kids</strong><span class="d">Tapa a passagem dos entregadores, pela segurança das crianças</span><div class="chips"><span class="chip date">Até 10/12</span><span class="chip wait">2,10 × 1,50 m a confirmar</span><span class="chip wait">Direcionamento a enviar</span></div></div></li>
+          </ul>
+        </div>
+        <div class="deliv">
+          <h3>Divulgação</h3>
+          <ul>
+            
+            <li><span class="ic">10</span><div><strong>Estáticos de tráfego</strong><span class="d">Pelo menos 10 estáticos, com os redimensionamentos pra feed, story e quadrado</span><div class="chips"><span class="chip date">Até 10/12</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
+            <li><span class="ic">1</span><div><strong>Giveaway</strong><span class="d">Arte digital do sorteio, em carrossel de 2 a 3 telas</span><div class="chips"><span class="chip date">Até 10/12</span></div></div></li>
+            <li><span class="ic">4</span><div><strong>Kit impresso de inauguração</strong><span class="d">
+              · Cartão de retrovisor de carro (gabarito que você já tem)<br>
+              · Ímã de geladeira (5 × 7 ou 5 × 9 cm)<br>
+              · Panfleto (10 × 15 cm)<br>
+              · Arte dos brindes (aguardando definição do brinde)</span><div class="chips"><span class="chip date">Até 10/12</span><span class="chip">Arquivo pra gráfica</span></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="amb">
+      <h3>Direcionamento dos quadros · como a loja vai ficar</h3>
+      <p class="intro">Estas são as imagens do projeto de arquitetura da loja. Os quadros entram nas paredes de molduras que aparecem no salão e no balcão. A ideia é que as 20 artes pareçam parte do ambiente, não um elemento colado depois.</p>
+      <div class="dna" aria-label="DNA da loja">
+        <span>Verde Øliver's</span><span>Metais escuros</span><span>Madeira</span><span>Tecido listrado</span><span>Oliveiras e vegetação</span><span>Luz quente e indireta</span>
+      </div>
+      <p class="intro" style="margin-top:14px">O salão já tem bastante verde no teto e luz amarelada. Os quadros precisam respeitar essa paleta e funcionar bem com pouca luz.</p>
+
+      <div class="gallery">
+        <figure class="wide"><img src="oceanica/salao-principal.jpg" alt="Salão principal com paredes de molduras dos dois lados, oliveiras, pendentes e faixa de luz verde no teto" loading="lazy"><figcaption><b>Salão principal.</b> Paredes de molduras dos dois lados, entre as TVs. É aqui que fica a maior parte dos quadros.</figcaption></figure>
+        <figure class="tall"><img src="oceanica/parede-quadros-sofa.jpg" alt="Parede lateral do salão com composição de molduras de tamanhos variados entre as TVs" loading="lazy"><figcaption><b>Parede lateral do salão.</b> Composição de molduras em tamanhos diferentes, entre as TVs e acima da faixa de luz. Esse é o tipo de montagem que os quadros vão ter.</figcaption></figure>
+        <figure><img src="oceanica/salao-tv.jpg" alt="Vista do salão com oliveiras, divisórias metálicas e molduras nas paredes laterais" loading="lazy"><figcaption><b>Salão, vista central.</b> Oliveiras e divisórias metálicas no meio, molduras nas paredes laterais.</figcaption></figure>
+        <figure class="wide"><img src="oceanica/balcao.jpg" alt="Balcão de atendimento com a logo Øliver's e molduras na parede lateral" loading="lazy"><figcaption><b>Balcão.</b> Molduras na lateral, perto da logo. Ponto de muita visibilidade.</figcaption></figure>
+        <figure><img src="oceanica/fachada.jpg" alt="Fachada da loja com a assinatura Øliver's iluminada e varanda com vegetação" loading="lazy"><figcaption><b>Fachada.</b> A primeira leitura da loja, pra entender o clima geral.</figcaption></figure>
+        <figure><img src="oceanica/area-kids.jpg" alt="Área Kids com mesinhas, pufes verdes, estante de livros e TV" loading="lazy"><figcaption><b>Área Kids.</b> Referência também pro adesivo da porta.</figcaption></figure>
+      </div>
+
+      <div class="mock">
+        <h3>Mockup</h3>
+        <p>Conforme for fechando as artes, aplique nessas imagens (ou em foto equivalente) pra gente ver como os quadros ficam na parede, em escala real, com a luz da loja. A aprovação dos quadros vai ser feita em cima do mockup.</p>
+      </div>
+      <p class="credit">Imagens ilustrativas do projeto · ARCHIVERO</p>
     </div>
   </div>
 </section>
