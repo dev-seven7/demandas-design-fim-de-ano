@@ -136,6 +136,17 @@
   .total td{border-bottom:0;font-weight:600}
   .tbl{overflow-x:auto}
 
+  /* christmas ticket */
+  .qr{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+  @media (max-width:720px){.qr{grid-template-columns:1fr}}
+  .qr>*{min-width:0}
+  .qr .brief img{display:block;width:100%;max-width:220px;background:#fff;border-radius:10px;border:1px solid var(--line);padding:8px;margin:4px 0 14px}
+  .btn{display:inline-block;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--c);color:var(--paper);text-decoration:none;margin:0 6px 8px 0}
+  .btn.ghost{background:transparent;color:var(--c);border:1px solid var(--c)}
+  .code{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.08em;border:1px dashed var(--c);color:var(--c);padding:2px 8px;border-radius:6px}
+  .fine{font-size:13px;color:var(--soft);margin:0;padding-left:18px}
+  .fine li{margin:2px 0}
+
   footer{padding:48px 0 72px;color:var(--faint);font-size:14px}
 </style>
 </head>
@@ -150,8 +161,9 @@
     <p class="note" style="margin-top:26px"><strong>Clique em cada tarefa do prazo pra ir direto pro briefing.</strong></p>
     <div class="deadline">
       <div><b>30/11</b><em>seg</em><a href="#p1">Salão: finalizadas de uniformes, broche, pulseira e roleta →</a><a href="#cozinha">* Faltou o uniforme de cozinha, com a camiseta branca →</a><span>Cartão de eventos Temakeria ✓ entregue e aprovado</span></div>
-      <div class="hoje"><b>01/12</b><em>hoje</em><a href="#outdoors">Outdoors da Região Oceânica (3): novo direcionamento →</a><a href="#natal">Natal: 2 carrosséis e banners pros canais →</a></div>
-      <div><b>02/12</b><em>qua</em><a href="#natal">Natal: finalização do restante das peças →</a></div>
+      <div><b>01/12</b><em>ter</em><a href="#outdoors">Outdoors da Região Oceânica (3): novo direcionamento →</a><a href="#natal">Natal: 2 carrosséis e banners pros canais →</a></div>
+      <div class="hoje"><b>02/12</b><em>hoje</em><a href="#natal">Natal: finalização do restante das peças →</a></div>
+      <div><b>03/12</b><em>qui</em><a href="#ticket">Natal: Christmas Ticket, 2 artes com frente e verso →</a></div>
       <div><b>04/12</b><em>sex</em><a href="#panfleto-olv">Panfleto franqueado Øliver's →</a><a href="#reveillon">Réveillon: kit da virada →</a><a href="#reveillon">Réveillon: meio e fundo + correção do topo →</a></div>
       <div><b>07/12</b><em>seg</em><a href="#oceanica">Região Oceânica: quadros, adesivo, estáticos, giveaway e impressos →</a></div>
       <div><b>10/12</b><em>qui</em><a href="#expansao">Expansão: base nova de estáticos →</a><a href="#expansao">Panfletos franqueado Ogro e Temakeria →</a><span>E tudo o que ainda estiver aberto</span></div>
@@ -162,11 +174,11 @@
       <h3>Peças por marca</h3>
       <div class="tbl"><table>
         <tr><th>Marca</th><th>O que entra</th><th>Peças</th></tr>
-        <tr><td><b>Øliver's</b></td><td>Salão (uniformes, uniforme de cozinha, broche, roleta, pulseira, cardápio), Réveillon, Natal (com Pizza de Rabanada), calendário de dezembro, Região Oceânica (com 3 outdoors), expansão</td><td class="num">78</td></tr>
+        <tr><td><b>Øliver's</b></td><td>Salão (uniformes, uniforme de cozinha, broche, roleta, pulseira, cardápio), Réveillon, Natal (com Pizza de Rabanada e Christmas Ticket), calendário de dezembro, Região Oceânica (com 3 outdoors), expansão</td><td class="num">79</td></tr>
         <tr><td><b>Temakeria</b></td><td>Cartão de eventos, banners de Natal, expansão</td><td class="num">10</td></tr>
         <tr><td><b>Ogro Steaks</b></td><td>Banners de Natal, expansão</td><td class="num">9</td></tr>
         <tr><td><b>Grupo ROB</b></td><td>Estáticos institucionais da expansão (as 3 marcas)</td><td class="num">5</td></tr>
-        <tr class="total"><td>Total</td><td>Quantidade de peças pedidas em cada demanda. Redimensionamentos não entram na conta</td><td class="num">102</td></tr>
+        <tr class="total"><td>Total</td><td>Quantidade de peças pedidas em cada demanda. Redimensionamentos não entram na conta</td><td class="num">103</td></tr>
       </table></div>
     </div>
 
@@ -174,7 +186,7 @@
 
     <nav class="index">
       <a href="#p1" style="--c:var(--olv)"><span class="num">01</span><span class="t">1ª leva · salão</span><span class="b">30/11 · *falta o uniforme de cozinha</span></a>
-      <a href="#natal" style="--c:var(--natal)"><span class="num">02</span><span class="t">Natal</span><span class="b">Carrosséis e banners hoje · restante 02/12</span></a>
+      <a href="#natal" style="--c:var(--natal)"><span class="num">02</span><span class="t">Natal</span><span class="b">Restante 02/12 · ticket 03/12</span></a>
       <a href="#outdoors" style="--c:var(--olv)"><span class="num">03</span><span class="t">Outdoors · Região Oceânica</span><span class="b">Novo direcionamento</span></a>
       <a href="#reveillon" style="--c:var(--alert)"><span class="num">04</span><span class="t">Réveillon Araruama</span><span class="b">Tudo até sex 04/12</span></a>
       <a href="#expansao" style="--c:var(--rob)"><span class="num">05</span><span class="t">Expansão</span><span class="b">Até qui 10/12</span></a>
@@ -245,14 +257,15 @@
   <div class="wrap">
     <span class="tag">Natal · Øliver's, Ogro e Temakeria</span>
     <h2><span class="n">02</span>Campanha de Natal</h2>
-    <span class="key hot">Hoje, ter 01/12: 2 carrosséis e banners pros canais</span><span class="key hot">Qua 02/12: finalização do restante</span>
+    <span class="key">Ter 01/12: 2 carrosséis e banners pros canais</span><span class="key hot">Hoje, qua 02/12: finalização do restante</span><span class="key hot">Qui 03/12: Christmas Ticket</span>
 
     <div class="deliv" style="margin-top:32px">
       <h3>Entregáveis</h3>
       <ul>
         <li><span class="ic">1</span><div><strong>Carrossel · dinâmica de Natal nas unidades Øliver's</strong><span class="d">Explica como funciona a campanha nas lojas</span><div class="chips"><span class="chip">Feed 4:5 · 1080 × 1350</span></div></div></li>
         <li><span class="ic">9</span><div><strong>Banners pros canais · todas as marcas</strong><span class="d">Produto de Natal no iFood, no site/cardápio próprio e no 99, por marca, nas dimensões de cada canal (3 por marca). Os da Øliver's são os da Pizza de Rabanada, com briefing completo abaixo.</span><div class="chips"><span class="chip">Øliver's</span><span class="chip">Ogro</span><span class="chip">Temakeria</span></div></div></li>
-        <li><span class="ic">3</span><div><strong>Campanha física nas unidades Øliver's</strong><span class="d">Arte da <b>roleta</b> de Natal, <b>Christmas Ticket</b> impresso e <b>cartinha do Noel</b></span><div class="chips"><span class="chip">Arquivo pra gráfica</span></div></div></li>
+        <li><span class="ic">2</span><div><strong>Campanha física nas unidades Øliver's</strong><span class="d">Arte da <b>roleta</b> de Natal e <b>cartinha do Noel</b></span><div class="chips"><span class="chip">Arquivo pra gráfica</span></div></div></li>
+        <li><span class="ic">2</span><div><strong>Christmas Ticket · Øliver's + Coca-Cola</strong><span class="d">Ticket normal e Mega Premiado, cada um com frente e verso. Briefing completo abaixo.</span><div class="chips"><a class="chip date" href="#ticket">Até qui 03/12 · ver briefing</a><span class="chip">Arquivo pra gráfica</span></div></div></li>
       </ul>
     </div>
 
@@ -383,6 +396,115 @@
           <div class="chips"><a class="chip" href="https://www.instagram.com/p/DgN7ujsAhBj/" target="_blank" rel="noopener">Referência no Instagram</a><a class="chip" href="https://drive.google.com/drive/folders/1CrOYF0wP39GcHZbH4PHardmHwdFMAAjN" target="_blank" rel="noopener">Drive: fotos dos sabores em alta</a><a class="chip" href="https://drive.google.com/drive/folders/1p4FHqXmrGno9tLXXfEY4yKoUHFeIobLY" target="_blank" rel="noopener">Drive: Rabanada</a></div>
         </article>
       </div>
+    </div>
+
+    <!-- CHRISTMAS TICKET -->
+    <div class="sub" id="ticket">
+      <span class="tag">Øliver's + Coca-Cola · impresso pro delivery</span>
+      <h3 class="subh">Christmas Ticket</h3>
+      <p class="intro">Cartão impresso que vai junto com os pedidos de combo de Natal com Coca-Cola no delivery. A ideia é o cliente sentir que <b>ganhou um presente</b> da Øliver's e da Coca-Cola. Todo ticket dá o cupom <span class="code">NATALOLVCOCA</span>. Em cada loja, 5 tickets são <b>Mega Premiados</b> e dão presentes.</p>
+      <div class="chips" style="margin-top:14px"><span class="chip date">Até qui 03/12</span><span class="chip">10 × 18 cm, estilo postal</span><span class="chip">3 mm de sangria</span><span class="chip">CMYK · 300 dpi</span><span class="chip">Frente e verso</span></div>
+
+      <div class="grid">
+        <div class="deliv">
+          <h3>Entregáveis · 2 artes, cada uma com frente e verso</h3>
+          <ul>
+            <li><span class="ic">1</span><div><strong>Ticket normal</strong><span class="d">Presente de R$ 30 no próximo pedido</span></div></li>
+            <li><span class="ic">1</span><div><strong>Ticket Mega Premiado (superticket)</strong><span class="d">Só 5 por loja, com os presentes</span></div></li>
+          </ul>
+          <p class="obj" style="margin:14px 0 0"><b>Tiragem:</b> 500 cartões, 55 por loja: 50 normais e 5 Mega Premiados.<br><b>Aprovação:</b> a arte passa pela Manu e depois pela Coca-Cola (Simone e Alex). A logo da Coca segue o manual de marca dela.</p>
+        </div>
+        <div class="block">
+          <h3>Direção de arte</h3>
+          <ul style="margin:0 0 12px;padding-left:18px;color:var(--soft);font-size:15px">
+            <li><b>Mesma estética nos dois tickets.</b> O normal e o Mega Premiado têm que ser <b>iguais por fora</b>, pra não ter distinção na hora de enviar os pedidos. A frente é idêntica. A diferença está só no texto do verso.</li>
+            <li>Vermelho puxado pro <b>bordô</b>, com detalhes <b>dourados</b>. Clima de Natal elegante, de presente, nada infantil.</li>
+            <li><b>Logos:</b> a da Øliver's completa, com a águia, e a da Coca-Cola. Sem logo do iFood nem do 99Food. Sem imagem da garrafa Coca KS.</li>
+            <li><b>Verso:</b> o código <span class="code">NATALOLVCOCA</span> é o grande destaque, num box fácil de ler e de copiar.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:36px">Referências</h3>
+      <div class="gallery">
+        <figure class="wide"><img src="natal/ticket/ref-christmas-ticket.jpg" alt="Referência de frente do Christmas Ticket: fundo bordô texturizado, logos Øliver's e Coca-Cola, Christmas Ticket em script e Edição especial de Natal" loading="lazy"><figcaption><b>Frente.</b> Hierarquia de referência: logos lado a lado com fio separando, "Christmas Ticket" como protagonista e "Edição especial de Natal" em versal espaçada.</figcaption></figure>
+        <figure><img src="natal/ticket/ref-merry-christmas.jpg" alt="Referência: cartão off-white com borda de selo sobre fundo vermelho, laço e fita em off-white, Merry Christmas em script" loading="lazy"><figcaption><b>Clima de presente.</b> Fita e laço, cartão com borda de selo, script elegante.</figcaption></figure>
+        <figure><img src="natal/ticket/ref-selo-christmas.jpg" alt="Referência: selo postal off-white sobre fundo bordô, Christmas em script e moldura pontilhada" loading="lazy"><figcaption><b>Estilo postal.</b> Selo off-white sobre bordô, moldura pontilhada. Boa base pro box do cupom no verso.</figcaption></figure>
+      </div>
+      <div class="chips" style="margin-top:14px"><a class="chip" href="https://dev-seven7.github.io/olivers-coca-natal-delivery/" target="_blank" rel="noopener">Página da campanha (seção Christmas Ticket)</a></div>
+
+      <div class="briefs">
+        <article class="brief wide">
+          <span class="bn">7</span>
+          <h4>Frente · igual nos dois tickets</h4>
+          <div class="copy"><div class="h">CHRISTMAS TICKET</div><div class="s">Edição especial de Natal · Øliver's + Coca-Cola</div></div>
+        </article>
+
+        <article class="brief">
+          <span class="bn">8</span>
+          <h4>Ticket normal · verso</h4>
+          <div class="copy"><div class="h">Parabéns, você foi presenteado!</div></div>
+          <p class="obj">A Øliver's e a Coca-Cola se uniram pra deixar o seu Natal ainda mais especial. Esse presente é pra sua próxima mesa em família.</p>
+          <ul>
+            <li><b>R$ 30 no seu próximo pedido</b></li>
+            <li>Cupom <span class="code">NATALOLVCOCA</span> (em destaque)</li>
+            <li>Peça em <b>pedidos.oliverspizza.com.br</b></li>
+            <li>QR code do cardápio digital (abaixo)</li>
+          </ul>
+          <p class="obj"><i>Sem regras escritas: as regras de uso do cupom aparecem no carrinho.</i></p>
+        </article>
+
+        <article class="brief">
+          <span class="bn">9</span>
+          <h4>Mega Premiado · verso</h4>
+          <div class="copy"><div class="h">Parabéns, você encontrou um dos 5 tickets Mega Premiados da sua loja!</div></div>
+          <p class="obj">A Øliver's e a Coca-Cola se uniram pra deixar o seu Natal ainda mais especial, e você ganhou presentes pra aproveitar em família:</p>
+          <ul>
+            <li>Um pedido especial no delivery: pizza salgada grande, pizza doce média e Coca-Cola</li>
+            <li>Cupom <span class="code">NATALOLVCOCA</span>: R$ 30 no seu próximo pedido</li>
+            <li><b>1 experiência no rodízio</b> com direito a 1 acompanhante + 1 Coca-Cola por pessoa (2 Coca-Colas ao todo)</li>
+          </ul>
+          <p class="obj"><b>Como retirar:</b> fale com a nossa central e se identifique com nome, telefone e CPF, mandando uma foto do ticket em mãos.</p>
+          <p class="obj"><b>Escaneie este QR code</b> pra reservar a sua experiência no rodízio e o seu pedido de delivery, e use o cupom <span class="code">NATALOLVCOCA</span> no nosso site: <b>pedidos.oliverspizza.com.br</b></p>
+          <p class="obj">QR code da central (WhatsApp), abaixo.</p>
+          <p class="obj" style="margin-top:14px"><b>Regras (letras miúdas, só no Mega Premiado):</b></p>
+          <ul class="fine">
+            <li>Válido somente para pedidos feitos pela central de atendimento da Øliver's</li>
+            <li>Não é válido em nenhum outro canal</li>
+            <li>Não pode ser duplicado, compensado ou trocado por dinheiro</li>
+            <li>Não cumulativo com outras promoções ou cupons</li>
+            <li>Brinde oferecido pela Øliver's, sujeito a estas regras</li>
+            <li>Para validar a sua experiência presencial, é necessário levar o ticket no dia</li>
+            <li>Em caso de fraude, cópia ou dados falsos, o prêmio será cancelado</li>
+            <li>Prêmio pessoal e intransferível</li>
+            <li>Cupom válido para pedidos acima de R$ 100 · presentes válidos até 15/01/2027</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 style="margin-top:36px">QR codes · arquivos pra arte</h3>
+      <p class="intro" style="max-width:640px;color:var(--soft)">Use o <b>SVG</b>: é vetor e não perde qualidade em nenhum tamanho. O PNG de 3000 px fica de alternativa.</p>
+      <div class="qr">
+        <article class="brief">
+          <h4>Ticket normal · cardápio digital</h4>
+          <img src="natal/ticket/QR_ticket-normal_cardapio-digital.svg" alt="QR code do cardápio digital da Øliver's" loading="lazy">
+          <p class="obj">links.oliverspizza.com.br/qrcode-ticketnatal-coca-2026 → <b>pedidos.oliverspizza.com.br</b></p>
+          <a class="btn" href="natal/ticket/QR_ticket-normal_cardapio-digital.svg" download>Baixar SVG (vetor)</a><a class="btn ghost" href="natal/ticket/QR_ticket-normal_cardapio-digital_3000px.png" download>PNG 3000 px</a>
+        </article>
+        <article class="brief">
+          <h4>Mega Premiado · central (WhatsApp)</h4>
+          <img src="natal/ticket/QR_mega-premiado_central-whatsapp.svg" alt="QR code da central de atendimento da Øliver's no WhatsApp" loading="lazy">
+          <p class="obj">links.oliverspizza.com.br/qrcode-ticketnatal-coca-central-2026 → <b>WhatsApp da central</b></p>
+          <a class="btn" href="natal/ticket/QR_mega-premiado_central-whatsapp.svg" download>Baixar SVG (vetor)</a><a class="btn ghost" href="natal/ticket/QR_mega-premiado_central-whatsapp_3000px.png" download>PNG 3000 px</a>
+        </article>
+      </div>
+      <div class="mock">
+        <h3>Aplicação do QR</h3>
+        <p>No mínimo <b>2,5 × 2,5 cm</b>, sobre fundo branco. Não mudar a cor, não colocar logo no meio e não cortar a borda branca.</p>
+        <div class="chips"><a class="chip" href="https://drive.google.com/drive/folders/11wxW5eiUcdHthmhV6-IzeOv87moIvubB" target="_blank" rel="noopener">Drive: originais dos QR codes</a></div>
+      </div>
+
+      <p class="note" style="margin-top:28px"><b>Validade 15/01/2027</b> vale pro cupom e pra todos os presentes do Mega Premiado. Ainda falta a confirmação final; se mudar, você troca só a data.</p>
     </div>
   </div>
 </section>
