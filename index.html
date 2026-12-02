@@ -11,11 +11,11 @@
 <style>
   :root{
     --bg:#f3efe7; --paper:#fbf9f4; --ink:#1a1916; --soft:#5d5a53; --faint:#8f8a80; --line:#e2dccf;
-    --olv:#3f5a3a; --ogro:#8a3b22; --tmk:#b0472f; --rob:#2f4a6b; --natal:#a32a2a; --alert:#9a6a00;
+    --olv:#3f5a3a; --ogro:#8a3b22; --tmk:#b0472f; --rob:#2f4a6b; --natal:#a32a2a; --alert:#9a6a00; --ok:#2e7d4f;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){--bg:#121110; --paper:#1b1a18; --ink:#f2eee6; --soft:#b9b3a7; --faint:#837d72; --line:#2d2b27;
-      --olv:#9dbb8f; --ogro:#e0906f; --tmk:#ee8a72; --rob:#8fb0d8; --natal:#f07a7a; --alert:#e2b54f;}
+      --olv:#9dbb8f; --ogro:#e0906f; --tmk:#ee8a72; --rob:#8fb0d8; --natal:#f07a7a; --alert:#e2b54f; --ok:#7fd19b;}
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -147,6 +147,21 @@
   .fine{font-size:13px;color:var(--soft);margin:0;padding-left:18px}
   .fine li{margin:2px 0}
 
+  /* status */
+  .chip.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+  .chip.redo{border-color:var(--alert);color:var(--alert);font-weight:600}
+  .deliv li.done{opacity:.55}
+  .deliv li.done .ic{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+  .deliv li.done .d{display:none}
+  .deliv li.done .chips{margin-top:4px}
+  .brief.done{opacity:.55;padding-bottom:14px}
+  .brief.done > :not(h4):not(.bn):not(.st){display:none}
+  .brief.done .bn{background:var(--ok)}
+  .deadline .ok{color:var(--ok)}
+  details.fold{margin-top:28px;border:1px dashed var(--line);border-radius:14px;padding:12px 16px}
+  details.fold > summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--soft)}
+  details.fold[open] > summary{margin-bottom:8px}
+
   footer{padding:48px 0 72px;color:var(--faint);font-size:14px}
 </style>
 </head>
@@ -154,42 +169,42 @@
 
 <header>
   <div class="wrap">
-    <p class="eyebrow">Briefing de design · Grupo ROB · demandas de fim de ano · 19/11/2026</p>
+    <p class="eyebrow">Briefing de design · Grupo ROB · demandas de fim de ano · 19/11/2026 · atualizado em 02/12</p>
     <h1>Esteira <em>de fim de ano</em></h1>
     <p class="lede">Todas as demandas de design de fim de ano, por prioridade, com prazo e medida de cada peça. A gráfica que usamos fecha de 20/12 a 10/01, então os impressos saem primeiro.</p>
 
-    <p class="note" style="margin-top:26px"><strong>Clique em cada tarefa do prazo pra ir direto pro briefing.</strong></p>
+    <p class="note" style="margin-top:26px"><strong>Clique em cada tarefa do prazo pra ir direto pro briefing.</strong> O que já foi entregue aparece com ✓ e minimizado; a página destaca só o que falta.</p>
     <div class="deadline">
-      <div><b>30/11</b><em>seg</em><a href="#p1">Salão: finalizadas de uniformes, broche, pulseira e roleta →</a><a href="#cozinha">* Faltou o uniforme de cozinha, com a camiseta branca →</a><span>Cartão de eventos Temakeria ✓ entregue e aprovado</span></div>
-      <div><b>01/12</b><em>ter</em><a href="#outdoors">Outdoors da Região Oceânica (3): novo direcionamento →</a><a href="#natal">Natal: 2 carrosséis e banners pros canais →</a></div>
-      <div class="hoje"><b>02/12</b><em>hoje</em><a href="#natal">Natal: finalização do restante das peças →</a></div>
+      <div><b>30/11</b><em>seg</em><span class="ok">✓ Salão: uniformes, broche, pulseira e roleta</span><span class="ok">✓ Cartão de eventos Temakeria</span><a href="#cozinha">* Uniforme de cozinha, camiseta branca →</a></div>
+      <div><b>01/12</b><em>ter</em><span class="ok">✓ Outdoors da Região Oceânica</span><span class="ok">✓ Natal: Grinch e banners da Rabanada</span></div>
+      <div class="hoje"><b>02/12</b><em>hoje</em><a href="#natal">Natal: reajustes do "It's time" (animar), "Um pedaço só?" (refazer), "dívida" e seleção de sabores →</a></div>
       <div><b>03/12</b><em>qui</em><a href="#ticket">Natal: Christmas Ticket, 2 artes com frente e verso →</a></div>
-      <div><b>04/12</b><em>sex</em><a href="#panfleto-olv">Panfleto franqueado Øliver's →</a><a href="#reveillon">Réveillon: kit da virada →</a><a href="#reveillon">Réveillon: meio e fundo + correção do topo →</a></div>
+      <div><b>04/12</b><em>sex</em><a href="#reveillon">Réveillon: carrossel "reservas abertas" →</a><a href="#reveillon">Réveillon: kit da virada →</a><span class="ok">✓ Réveillon: estáticos de topo</span></div>
       <div><b>07/12</b><em>seg</em><a href="#oceanica">Região Oceânica: quadros, adesivo, estáticos, giveaway e impressos →</a></div>
-      <div><b>10/12</b><em>qui</em><a href="#expansao">Expansão: base nova de estáticos →</a><a href="#expansao">Panfletos franqueado Ogro e Temakeria →</a><span>E tudo o que ainda estiver aberto</span></div>
-      <div><b>15 a 20/12</b><span>Tudo revisado e finalizado. Fechamento do ciclo e pagamento das peças</span></div>
+      <div><b>15/12</b><em>ter</em><a href="#expansao">Expansão: base nova de estáticos →</a><a href="#expansao">Panfletos franqueado Øliver's, Ogro e Temakeria →</a><span>E tudo o que ainda estiver aberto</span></div>
+      <div><b>Até 20/12</b><span>Tudo revisado e finalizado. Fechamento do ciclo e pagamento das peças</span></div>
     </div>
 
     <div class="deliv" style="--c:var(--olv);margin-top:22px">
       <h3>Peças por marca</h3>
       <div class="tbl"><table>
         <tr><th>Marca</th><th>O que entra</th><th>Peças</th></tr>
-        <tr><td><b>Øliver's</b></td><td>Salão (uniformes, uniforme de cozinha, broche, roleta, pulseira, cardápio), Réveillon, Natal (com Pizza de Rabanada e Christmas Ticket), calendário de dezembro, Região Oceânica (com 3 outdoors), expansão</td><td class="num">79</td></tr>
-        <tr><td><b>Temakeria</b></td><td>Cartão de eventos, banners de Natal, expansão</td><td class="num">10</td></tr>
-        <tr><td><b>Ogro Steaks</b></td><td>Banners de Natal, expansão</td><td class="num">9</td></tr>
+        <tr><td><b>Øliver's</b></td><td>Salão (uniformes, uniforme de cozinha, broche, roleta, pulseira, cardápio), Réveillon, Natal (com Pizza de Rabanada e Christmas Ticket), calendário de dezembro, Região Oceânica (com 3 outdoors), expansão</td><td class="num">71</td></tr>
+        <tr><td><b>Temakeria</b></td><td>Cartão de eventos, expansão</td><td class="num">7</td></tr>
+        <tr><td><b>Ogro Steaks</b></td><td>Expansão</td><td class="num">6</td></tr>
         <tr><td><b>Grupo ROB</b></td><td>Estáticos institucionais da expansão (as 3 marcas)</td><td class="num">5</td></tr>
-        <tr class="total"><td>Total</td><td>Quantidade de peças pedidas em cada demanda. Redimensionamentos não entram na conta</td><td class="num">103</td></tr>
+        <tr class="total"><td>Total</td><td>Quantidade de peças pedidas em cada demanda. Redimensionamentos não entram na conta</td><td class="num">89</td></tr>
       </table></div>
     </div>
 
     <p class="note"><strong>Briefings:</strong> tudo que já tem direcionamento está nesta página, na ordem dos prazos. Arquivos de marca, fotos e assets oficiais vão à parte.</p>
 
     <nav class="index">
-      <a href="#p1" style="--c:var(--olv)"><span class="num">01</span><span class="t">1ª leva · salão</span><span class="b">30/11 · *falta o uniforme de cozinha</span></a>
-      <a href="#natal" style="--c:var(--natal)"><span class="num">02</span><span class="t">Natal</span><span class="b">Restante 02/12 · ticket 03/12</span></a>
-      <a href="#outdoors" style="--c:var(--olv)"><span class="num">03</span><span class="t">Outdoors · Região Oceânica</span><span class="b">Novo direcionamento</span></a>
-      <a href="#reveillon" style="--c:var(--alert)"><span class="num">04</span><span class="t">Réveillon Araruama</span><span class="b">Tudo até sex 04/12</span></a>
-      <a href="#expansao" style="--c:var(--rob)"><span class="num">05</span><span class="t">Expansão</span><span class="b">Até qui 10/12</span></a>
+      <a href="#p1" style="--c:var(--olv)"><span class="num">01</span><span class="t">1ª leva · salão</span><span class="b">✓ Entregue · falta o uniforme de cozinha</span></a>
+      <a href="#natal" style="--c:var(--natal)"><span class="num">02</span><span class="t">Natal</span><span class="b">Reajustes 02/12 · ticket 03/12</span></a>
+      <a href="#outdoors" style="--c:var(--olv)"><span class="num">03</span><span class="t">Outdoors · Região Oceânica</span><span class="b">✓ Entregue</span></a>
+      <a href="#reveillon" style="--c:var(--alert)"><span class="num">04</span><span class="t">Réveillon Araruama</span><span class="b">Carrossel de reservas e kit da virada · sex 04/12</span></a>
+      <a href="#expansao" style="--c:var(--rob)"><span class="num">05</span><span class="t">Expansão</span><span class="b">Até ter 15/12</span></a>
       <a href="#oceanica" style="--c:var(--olv)"><span class="num">06</span><span class="t">Região Oceânica</span><span class="b">Até seg 07/12</span></a>
     </nav>
   </div>
@@ -200,10 +215,11 @@
   <div class="wrap">
     <span class="tag">Prioridade 1 · operação do salão</span>
     <h2><span class="n">01</span>1ª leva · salão e eventos</h2>
-    <span class="key">1ª leva entregue em 25/11</span><span class="key">Finalizadas de 30/11 aguardando aprovação</span><span class="key hot">* Faltou o uniforme de cozinha (camiseta branca)</span><span class="key hot">Panfleto franqueado Øliver's até 04/12</span>
+    <span class="key">✓ Uniformes, broche, roleta, pulseira e cartão de eventos entregues</span><span class="key hot">* Falta o uniforme de cozinha (camiseta branca)</span><span class="key">Panfleto franqueado Øliver's até 15/12</span>
 
     <div class="grid">
       <div>
+        <details class="fold" style="margin-top:0"><summary>Contexto e briefing da roleta (entregue)</summary>
         <div class="block">
           <h3>Contexto</h3>
           <p>Hoje o cliente não sabe quem é garçom e quem é cumim e é interrompido o tempo todo no rodízio. São peças simples que padronizam a experiência do salão da Øliver's, e também entram na loja nova da Região Oceânica.</p>
@@ -225,26 +241,26 @@
           <img src="referencia-roleta.png" alt="Referência: roleta de mesa em formato de dinossauro, com ponteiro e base de madeira">
           <figcaption>Referência só de formato: peça recortada, com ponteiro giratório e base, em pé na mesa e legível de longe pro garçom. Na nossa, entra a águia da Øliver's em preto e branco no lugar do dinossauro. Cores da roleta acima são só ilustrativas.</figcaption>
         </figure>
+        </details>
       </div>
       <div>
         <div class="deliv">
           <h3>Entregáveis</h3>
           <ul>
-            <li><span class="ic">1</span><div><strong>Cartão de eventos · Temakeria Araruama</strong><span class="d">Cartão simples, com <b>fundo preto ou grafite</b>, que passe exclusividade: algo chique, de valor, de experiência. Vai ser distribuído em <b>eventos fechados com experiência de barcas de sushi</b>.</span>
-              <div class="copy"><div class="h">Faça o seu evento conosco!</div><div class="s">Telefone da central (21) 99899-5452 + QR Code da central</div></div>
-              <div class="chips"><span class="chip date">Entregue e aprovado ✓</span><a class="chip" href="https://drive.google.com/drive/folders/1KypUADKXph5fYM4uPO4LIwyBryXiogy5?usp=sharing">Drive: fotos das barcas + QR Code</a></div></div></li>
-            <li><span class="ic">3</span><div><strong>Uniformes por cargo · camisa polo</strong><span class="d">Alinhado com a Clarissa em 23/11. Hoje não dá pra saber, olhando o uniforme, quem é gerente, quem é chefe de salão e quem são os demais. A ideia é <b>diferenciar por cor e por hierarquia</b>:
+            <li class="done"><span class="ic">✓</span><div><strong>Cartão de eventos · Temakeria Araruama</strong><span class="d">Cartão simples, com <b>fundo preto ou grafite</b>, que passe exclusividade: algo chique, de valor, de experiência. Vai ser distribuído em <b>eventos fechados com experiência de barcas de sushi</b>.</span>
+              <div class="chips"><span class="chip ok">Entregue ✓</span></div></div></li>
+            <li class="done"><span class="ic">✓</span><div><strong>Uniformes por cargo · camisa polo</strong><span class="d">Alinhado com a Clarissa em 23/11. Hoje não dá pra saber, olhando o uniforme, quem é gerente, quem é chefe de salão e quem são os demais. A ideia é <b>diferenciar por cor e por hierarquia</b>:
               <br>• <b>Gerente:</b> polo <b>cinza/chumbo</b>, com cara mais social
               <br>• <b>Demais cargos:</b> polo <b>preta</b>, com avental
               <br>• Identificação do cargo de forma <b>sutil</b>, na manga ou em outro lugar da camisa onde encaixe melhor, além da logo da Øliver's.
-              <br>Variações pra gente aprovar são bem-vindas.</span><div class="chips"><span class="chip wait">Aguardando aprovação</span></div></div></li>
+              <br>Variações pra gente aprovar são bem-vindas.</span><div class="chips"><span class="chip ok">Entregue ✓</span></div></div></li>
             <li id="cozinha"><span class="ic">1</span><div><strong>Uniforme de cozinha · camiseta branca</strong><span class="d">Camiseta <b>branca</b> pro time da cozinha, com a logo da Øliver's, na mesma linha visual dos uniformes do salão.</span><div class="chips"><span class="chip date">* Faltou na entrega de 30/11</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Broche / crachá dos colaboradores</strong><span class="d">Alinhado com a Clarissa em 23/11. <b>Plaquinha de identificação com acabamento escovado</b>, prata ou dourada. <b>Fixação magnética</b>, sem furar a camisa. A <b>logo da Øliver's em um dos cantos</b>. O fornecedor <b>não grava os nomes</b>: eles entram depois, com etiqueta, então a arte precisa deixar esse espaço livre.</span><div class="chips"><span class="chip wait">Aguardando aprovação</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Roleta de mesa</strong><span class="d">Águia da Øliver's em preto e branco + roletinha interna com as 5 opções em cores vivas + ponteiro + base</span><div class="chips"><span class="chip wait">Aguardando aprovação</span><span class="chip">Arquivo pra gráfica</span><span class="chip">Mockup na mesa</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Pulseira à la carte</strong><span class="d"><b>Preta</b>, com a logo da Øliver's e algo como "à la carte" ou "experiência à la carte". Só quem é à la carte usa: sem pulseira é rodízio. Básica, de papel, igual às de festa.</span><div class="chips"><span class="chip wait">Aguardando aprovação</span></div></div></li>
+            <li class="done"><span class="ic">✓</span><div><strong>Broche / crachá dos colaboradores</strong><span class="d">Alinhado com a Clarissa em 23/11. <b>Plaquinha de identificação com acabamento escovado</b>, prata ou dourada. <b>Fixação magnética</b>, sem furar a camisa. A <b>logo da Øliver's em um dos cantos</b>. O fornecedor <b>não grava os nomes</b>: eles entram depois, com etiqueta, então a arte precisa deixar esse espaço livre.</span><div class="chips"><span class="chip ok">Entregue ✓</span></div></div></li>
+            <li class="done"><span class="ic">✓</span><div><strong>Roleta de mesa</strong><span class="d">Águia da Øliver's em preto e branco + roletinha interna com as 5 opções em cores vivas + ponteiro + base</span><div class="chips"><span class="chip ok">Entregue ✓</span></div></div></li>
+            <li class="done"><span class="ic">✓</span><div><strong>Pulseira à la carte</strong><span class="d"><b>Preta</b>, com a logo da Øliver's e algo como "à la carte" ou "experiência à la carte". Só quem é à la carte usa: sem pulseira é rodízio. Básica, de papel, igual às de festa.</span><div class="chips"><span class="chip ok">Entregue ✓</span></div></div></li>
             <li><span class="ic">1</span><div><strong>Cardápio de salão impresso</strong><span class="d">A arte já está montada. Aguardamos a devolutiva dos valores e enviamos assim que possível. A carta de vinhos já foi entregue.</span><div class="chips"><span class="chip wait">Prazo a definir conforme envio do cardápio</span></div>
               <p class="note" style="margin:10px 0 0">* Apenas correção de valores e descrições de produtos.</p></div></li>
-            <li id="panfleto-olv"><span class="ic">1</span><div><strong>Panfleto "Seja um franqueado ROB" · Øliver's</strong><span class="d">O briefing está a caminho, montado com a Eduarda.</span><div class="chips"><span class="chip date">Até 04/12</span></div></div></li>
+            <li id="panfleto-olv"><span class="ic">1</span><div><strong>Panfleto "Seja um franqueado ROB" · Øliver's</strong><span class="d">Faz parte da expansão: o briefing está a caminho, montado com a Eduarda.</span><div class="chips"><span class="chip date">Até 15/12</span></div></div></li>
           </ul>
         </div>
       </div>
@@ -255,16 +271,14 @@
 <!-- 02 NATAL -->
 <section class="job" id="natal" style="--c:var(--natal)">
   <div class="wrap">
-    <span class="tag">Natal · Øliver's, Ogro e Temakeria</span>
+    <span class="tag">Natal · Øliver's</span>
     <h2><span class="n">02</span>Campanha de Natal</h2>
-    <span class="key">Ter 01/12: 2 carrosséis e banners pros canais</span><span class="key hot">Hoje, qua 02/12: finalização do restante</span><span class="key hot">Qui 03/12: Christmas Ticket</span>
+    <span class="key">✓ Grinch e banners da Rabanada entregues</span><span class="key hot">Em reajuste: "It's time", "Um pedaço só?", "dívida" e seleção de sabores</span><span class="key hot">Qui 03/12: Christmas Ticket</span>
 
     <div class="deliv" style="margin-top:32px">
       <h3>Entregáveis</h3>
       <ul>
         <li><span class="ic">1</span><div><strong>Carrossel · dinâmica de Natal nas unidades Øliver's</strong><span class="d">Explica como funciona a campanha nas lojas</span><div class="chips"><span class="chip">Feed 4:5 · 1080 × 1350</span></div></div></li>
-        <li><span class="ic">9</span><div><strong>Banners pros canais · todas as marcas</strong><span class="d">Produto de Natal no iFood, no site/cardápio próprio e no 99, por marca, nas dimensões de cada canal (3 por marca). Os da Øliver's são os da Pizza de Rabanada, com briefing completo abaixo.</span><div class="chips"><span class="chip">Øliver's</span><span class="chip">Ogro</span><span class="chip">Temakeria</span></div></div></li>
-        <li><span class="ic">2</span><div><strong>Campanha física nas unidades Øliver's</strong><span class="d">Arte da <b>roleta</b> de Natal e <b>cartinha do Noel</b></span><div class="chips"><span class="chip">Arquivo pra gráfica</span></div></div></li>
         <li><span class="ic">2</span><div><strong>Christmas Ticket · Øliver's + Coca-Cola</strong><span class="d">Ticket normal e Mega Premiado, cada um com frente e verso. Briefing completo abaixo.</span><div class="chips"><a class="chip date" href="#ticket">Até qui 03/12 · ver briefing</a><span class="chip">Arquivo pra gráfica</span></div></div></li>
       </ul>
     </div>
@@ -284,10 +298,10 @@
         <div class="deliv">
           <h3>Entregáveis</h3>
           <ul>
-            <li><span class="ic">1</span><div><strong>Carrossel 01 · "It's time"</strong><span class="d">Ver briefing 1</span><div class="chips"><span class="chip">Feed 4:5 · 1080 × 1350</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Arte 02 · mãozinha do Grinch</strong><span class="d">Ver briefing 2</span><div class="chips"><span class="chip">Feed 4:5</span><span class="chip">Story 9:16</span></div></div></li>
-            <li><span class="ic">4</span><div><strong>Banners dos canais de pedido</strong><span class="d">iFood, Accon (banner + header) e 99Food. Ver briefing 3</span><div class="chips"><span class="chip">Medidas de cada canal</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Estático "Um pedaço só?"</strong><span class="d">Ver briefing 4</span><div class="chips"><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
+            <li><span class="ic">1</span><div><strong>Carrossel 01 · "It's time"</strong><span class="d">Arte entregue. Falta adicionar o <b>movimento no vídeo</b>, conforme o feedback que passamos. Ver briefing 1</span><div class="chips"><span class="chip redo">Em reajuste · animar</span><span class="chip">Feed 4:5 · 1080 × 1350</span></div></div></li>
+            <li class="done"><span class="ic">✓</span><div><strong>Arte 02 · mãozinha do Grinch</strong><div class="chips"><span class="chip ok">Entregue ✓</span></div></div></li>
+            <li class="done"><span class="ic">✓</span><div><strong>Banners dos canais de pedido</strong><div class="chips"><span class="chip ok">Entregue ✓</span></div></div></li>
+            <li><span class="ic">1</span><div><strong>Estático "Um pedaço só?"</strong><span class="d">Precisa refazer: a versão entregue ficou carregada. Ver briefing 4 e o feedback que passamos.</span><div class="chips"><span class="chip redo">Refazer</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
           </ul>
         </div>
       </div>
@@ -295,7 +309,7 @@
       <div class="briefs">
         <article class="brief">
           <span class="bn">1</span>
-          <h4>Carrossel 01 · "It's time"</h4>
+          <h4>Carrossel 01 · "It's time"</h4><div class="chips" style="margin:-4px 0 10px"><span class="chip redo">Em reajuste · falta o movimento no vídeo</span></div>
           <p><b>Direção criativa:</b></p>
           <ul>
             <li>Seguir a estética e a dinâmica do carrossel de referência.</li>
@@ -307,9 +321,9 @@
           <div class="chips"><a class="chip" href="https://www.instagram.com/p/DfzBRWjEtCj/" target="_blank" rel="noopener">Referência do carrossel "It's time" no Instagram</a><a class="chip" href="https://drive.google.com/drive/folders/1p4FHqXmrGno9tLXXfEY4yKoUHFeIobLY" target="_blank" rel="noopener">Materiais no Drive</a></div>
         </article>
 
-        <article class="brief">
-          <span class="bn">2</span>
-          <h4>Arte 02 · feed e stories · mãozinha do Grinch</h4>
+        <article class="brief done">
+          <span class="bn">✓</span>
+          <h4>Arte 02 · feed e stories · mãozinha do Grinch</h4><div class="chips st"><span class="chip ok">Entregue ✓</span></div>
           <p><b>Direção criativa:</b></p>
           <ul>
             <li>Usar a imagem da referência como base de composição.</li>
@@ -322,9 +336,9 @@
           <div class="chips"><a class="chip" href="https://www.instagram.com/p/Df0TaglqlI0/" target="_blank" rel="noopener">Referência no Instagram</a><a class="chip" href="https://drive.google.com/drive/folders/1p4FHqXmrGno9tLXXfEY4yKoUHFeIobLY" target="_blank" rel="noopener">Fotos no Drive</a></div>
         </article>
 
-        <article class="brief wide">
-          <span class="bn">3</span>
-          <h4>Banners pros canais de pedido</h4>
+        <article class="brief wide done">
+          <span class="bn">✓</span>
+          <h4>Banners pros canais de pedido</h4><div class="chips st"><span class="chip ok">Entregue ✓</span></div>
           <p><b>Objetivo:</b> divulgar a Pizza de Rabanada nos canais de pedido da Øliver's, reforçando o produto como tradição de dezembro e puxando conversão em pedido.</p>
           <div class="tbl"><table>
             <tr><th>Canal</th><th>Medida</th><th>Copy</th></tr>
@@ -346,7 +360,7 @@
 
         <article class="brief">
           <span class="bn">4</span>
-          <h4>Estático · "Um pedaço só?"</h4>
+          <h4>Estático · "Um pedaço só?"</h4><div class="chips" style="margin:-4px 0 10px"><span class="chip redo">Refazer · ver feedback</span></div>
           <p><b>Conceito:</b> despertar a vontade de experimentar a Pizza de Rabanada.</p>
           <ul>
             <li>Foto de uma <b>fatia em primeiro plano</b>.</li>
@@ -369,7 +383,7 @@
       <div class="briefs">
         <article class="brief">
           <span class="bn">5</span>
-          <h4>Estático 01 · "dívida" de pizza</h4>
+          <h4>Estático 01 · "dívida" de pizza</h4><div class="chips" style="margin:-4px 0 10px"><span class="chip redo">Em reajuste · ver feedback</span></div>
           <p><b>Conceito:</b> um post feito pra marcar aquela pessoa que está devendo um encontro ou uma pizza.</p>
           <ul>
             <li>Foto de uma pizza <b>vista de cima</b>, ocupando boa parte da composição.</li>
@@ -384,7 +398,7 @@
 
         <article class="brief">
           <span class="bn">6</span>
-          <h4>Estático 02 · seleção de sabores</h4>
+          <h4>Estático 02 · seleção de sabores</h4><div class="chips" style="margin:-4px 0 10px"><span class="chip redo">Em reajuste · ver feedback</span></div>
           <p>Seguir a referência abaixo, feita <b>com fotos reais</b> dos nossos sabores. Os 5 sabores da seleção:</p>
           <div class="flavors">
             <figure><img src="natal/golden-aussie.jpg" alt="Pizza Golden Aussie" loading="lazy"><figcaption>Golden Aussie</figcaption></figure>
@@ -514,7 +528,9 @@
   <div class="wrap">
     <span class="tag">Øliver's · loja nova em Piratininga · novo direcionamento</span>
     <h2><span class="n">03</span>Outdoors · Região Oceânica</h2>
-    <span class="key hot">Refação com novo direcionamento</span><span class="key">3 outdoors complementares</span><span class="key">6,95 × 2,95 m</span><span class="key">PDF · CMYK</span><span class="key">Sinkin Sans</span>
+    <span class="key" style="border-color:var(--ok);color:var(--ok);font-weight:600">✓ Entregue</span><span class="key">3 outdoors complementares</span><span class="key">6,95 × 2,95 m</span><span class="key">PDF · CMYK</span><span class="key">Sinkin Sans</span>
+
+    <details class="fold"><summary>Ver briefing dos outdoors (entregue)</summary>
 
     <div class="block" style="margin-top:28px;max-width:720px">
       <h3>O feedback dos sócios</h3>
@@ -624,6 +640,7 @@
 
       <p class="note" style="margin-top:28px">Qualquer dúvida, me chama antes de fechar o caminho visual. Se puder, mande um rascunho rápido de composição antes de finalizar.</p>
     </div>
+    </details>
   </div>
 </section>
 
@@ -632,13 +649,13 @@
   <div class="wrap">
     <span class="tag">Prioridade 2 · Øliver's Araruama · Welcome 2027</span>
     <h2><span class="n">04</span>Réveillon Araruama</h2>
-    <span class="key hot">Correção do topo até sex 04/12</span><span class="key hot">Meio e fundo até sex 04/12</span><span class="key hot">Kit da virada até sex 04/12</span>
+    <span class="key" style="border-color:var(--ok);color:var(--ok);font-weight:600">✓ Estáticos de topo entregues</span><span class="key hot">Carrossel "reservas abertas" até sex 04/12</span><span class="key hot">Kit da virada até sex 04/12</span>
 
     <div class="grid">
       <div>
         <div class="block">
           <h3>Contexto</h3>
-          <p>Réveillon na Øliver's Araruama, 31/12, com uma <strong>experiência completa pra virada</strong>. A estratégia e a operação estão sendo fechadas, por isso a campanha começa pelo <strong>topo</strong>: peças pra despertar desejo e antecipar a data. As peças de meio e de fundo vêm depois, com mais informações. <strong>Nenhuma peça fala de valor.</strong></p>
+          <p>Réveillon na Øliver's Araruama, 31/12, com uma <strong>experiência completa pra virada</strong>. A estratégia e a operação estão sendo fechadas, por isso a campanha começou pelo <strong>topo</strong>, com peças pra despertar desejo e antecipar a data (entregues). Agora entra <strong>um carrossel anunciando que as reservas estão abertas</strong>, no lugar das antigas levas de meio e fundo. <strong>Nenhuma peça fala de valor.</strong></p>
         </div>
         <div class="block">
           <h3>🎬 Mídias</h3>
@@ -658,9 +675,9 @@
         <div class="deliv">
           <h3>Entregáveis</h3>
           <ul>
-            <li><span class="ic">3</span><div><strong>Leva 1 · topo</strong><span class="d">3 estáticos pra despertar desejo (briefing abaixo), cada um em feed, story e quadrado. Junto: capa de destaque "Réveillon" e capa de reels no mesmo visual.</span><div class="chips"><span class="chip date">Correção até 04/12</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
-            <li><span class="ic">7</span><div><strong>Leva 2 · meio e fundo</strong><span class="d"><b>Meio, 5 peças:</b> o que a pessoa vai viver na noite, já com chamada pra reserva. <b>Fundo, 2 peças:</b> escolha do setor e um modelo editável de escassez.</span><div class="chips"><span class="chip date">Até 04/12</span></div></div></li>
-            <li><span class="ic">2</span><div><strong>Kit da virada</strong><span class="d"><b>Bandeirola</b> "Welcome 2027" com a logo da Øliver's · <b>carta de agradecimento impressa</b>, em formato de folha ou cartinha, com o <b>cupom especial</b> dentro da própria carta</span><div class="chips"><span class="chip">Arquivo pra gráfica</span><span class="chip date">Até 04/12</span></div></div></li>
+            <li class="done"><span class="ic">✓</span><div><strong>Leva 1 · topo (3 estáticos + capas)</strong><div class="chips"><span class="chip ok">Entregue ✓</span></div></div></li>
+            <li><span class="ic">1</span><div><strong>Carrossel · reservas abertas</strong><span class="d">Carrossel de <b>3 telas</b>, bem bonito, na mesma estética do topo, com uma <b>foto forte dos fogos</b>. Anuncia que as <b>reservas do Réveillon de Araruama estão abertas</b> e explica como vai funcionar. CTA pra pessoa <b>comentar e receber o link</b> de cadastro da reserva.</span><div class="chips"><span class="chip date">Até 04/12</span><span class="chip">Feed 4:5 + story 9:16 e quadrado 1:1</span><span class="chip wait">Briefing completo a caminho</span></div></div></li>
+            <li><span class="ic">2</span><div><strong>Kit da virada</strong><span class="d"><b>Bandeirola</b> "Welcome 2027" com a logo da Øliver's · <b>carta de agradecimento impressa</b>, em formato de folha ou cartinha, com o <b>cupom especial</b> dentro da própria carta</span><div class="chips"><span class="chip">Arquivo pra gráfica</span><span class="chip date">Até 04/12</span><span class="chip wait">Briefing completo a caminho</span></div></div></li>
           </ul>
         </div>
       </div>
@@ -675,10 +692,11 @@
         • <b>Story:</b> deixar livres o topo (uns 250 px) e a base (uns 340 px), onde entram a interface do Instagram e o sticker de link.</p>
       </div>
       <div class="block">
-        <h3>Leva 1 · os 3 estáticos de topo</h3>
+        <details class="fold" style="margin-top:0"><summary>Leva 1 · os 3 estáticos de topo (entregue)</summary>
         <div class="copy"><div class="h">O ano que você quer começa na sua virada.</div><div class="s">Welcome 2027 by Øliver's. Em Araruama. · <b>Em breve, reservas abertas.</b></div></div>
         <div class="copy"><div class="h">O melhor Ano Novo de Araruama.</div><div class="s">Uma noite pensada em cada detalhe. Welcome 2027 by Øliver's. · <b>Save the date. Clique pra saber mais.</b></div></div>
         <div class="copy"><div class="h">Mais que Réveillon: uma experiência Øliver's.</div><div class="s">Uma noite com menu selecionado pra virada mais especial do ano. · <b>Em breve, mais informações.</b></div></div>
+        </details>
       </div>
     </div>
   </div>
@@ -689,7 +707,7 @@
   <div class="wrap">
     <span class="tag">Grupo ROB · expansão de franquias</span>
     <h2><span class="n">05</span>Expansão</h2>
-    <span class="key hot">Estáticos até qui 10/12</span><span class="key">Panfleto franqueado Øliver's até 04/12 · Ogro e Temakeria até 10/12</span>
+    <span class="key hot">Tudo até ter 15/12: estáticos e os 3 panfletos de franqueado</span>
 
     <div class="grid">
       <div>
@@ -706,11 +724,11 @@
               · 5 da Øliver's<br>
               · 5 da Ogro Steaks<br>
               · 5 da Temakeria<br>
-              · 5 do Grupo ROB, institucionais, falando das 3 marcas</span><div class="chips"><span class="chip date">Até 10/12</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
+              · 5 do Grupo ROB, institucionais, falando das 3 marcas</span><div class="chips"><span class="chip date">Até 15/12</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
             <li><span class="ic">3</span><div><strong>Panfleto "Seja um franqueado ROB"</strong><span class="d">
-              · Øliver's (até 04/12)<br>
+              · Øliver's<br>
               · Ogro Steaks<br>
-              · Temakeria</span><div class="chips"><span class="chip date">Øliver's até 04/12</span><span class="chip date">Ogro e Temakeria até 10/12</span></div></div></li>
+              · Temakeria</span><div class="chips"><span class="chip date">Até 15/12</span></div></div></li>
           </ul>
         </div>
       </div>
@@ -781,13 +799,13 @@
           <h3>Divulgação</h3>
           <ul>
             
-            <li><span class="ic">10</span><div><strong>Estáticos de tráfego</strong><span class="d">Pelo menos 10 estáticos, com os redimensionamentos pra feed, story e quadrado</span><div class="chips"><span class="chip date">Até 07/12</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
-            <li><span class="ic">1</span><div><strong>Giveaway</strong><span class="d">Arte digital do sorteio, em carrossel de 2 a 3 telas</span><div class="chips"><span class="chip date">Até 07/12</span></div></div></li>
+            <li><span class="ic">10</span><div><strong>Estáticos de tráfego</strong><span class="d">Pelo menos 10 estáticos, nos três níveis do funil (topo, meio e fundo), com os redimensionamentos pra feed, story e quadrado</span><div class="chips"><span class="chip date">Até 07/12</span><span class="chip wait">Briefing completo a caminho</span><span class="chip">4:5 · 9:16 · 1:1</span></div></div></li>
+            <li><span class="ic">1</span><div><strong>Giveaway</strong><span class="d">Arte digital do sorteio, em carrossel de 2 a 3 telas</span><div class="chips"><span class="chip date">Até 07/12</span><span class="chip wait">Briefing completo a caminho</span></div></div></li>
             <li><span class="ic">4</span><div><strong>Kit impresso de inauguração</strong><span class="d">
               · Cartão de retrovisor de carro (gabarito que você já tem)<br>
               · Ímã de geladeira (5 × 7 ou 5 × 9 cm)<br>
               · Panfleto (10 × 15 cm)<br>
-              · Arte dos brindes (aguardando definição do brinde)</span><div class="chips"><span class="chip date">Até 07/12</span><span class="chip">Arquivo pra gráfica</span></div></div></li>
+              · Arte dos brindes (aguardando definição do brinde)</span><div class="chips"><span class="chip date">Até 07/12</span><span class="chip">Arquivo pra gráfica</span><span class="chip wait">Briefing completo a caminho</span></div></div></li>
           </ul>
         </div>
       </div>
