@@ -163,6 +163,18 @@
   details.fold > summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--soft)}
   details.fold[open] > summary{margin-bottom:8px}
 
+  /* prioridades */
+  .prio{margin-top:34px;background:var(--paper);border:2px solid var(--natal);border-radius:18px;padding:22px}
+  .prio h2{font-size:clamp(26px,5vw,36px);margin:0 0 4px}
+  .prio > p{color:var(--soft);font-size:15px;margin:0 0 12px}
+  .prio ol{list-style:none;margin:0;padding:0;counter-reset:p}
+  .prio li{counter-increment:p;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}
+  .prio li::before{content:counter(p);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .prio li.now::before{background:var(--natal)}
+  .prio strong{display:block;font-weight:600}
+  .prio .chip.date{--c:var(--natal)}
+  .prio .wait{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+
   footer{padding:48px 0 72px;color:var(--faint);font-size:14px}
 </style>
 </head>
@@ -174,13 +186,26 @@
     <h1>Esteira <em>de fim de ano</em></h1>
     <p class="lede">Todas as demandas de design de fim de ano, por prioridade, com prazo e medida de cada peça. A gráfica que usamos fecha de 20/12 a 10/01, então os impressos saem primeiro.</p>
 
+    <div class="prio" id="prioridades">
+      <h2>O que falta, por prioridade</h2>
+      <p>Siga esta ordem. Clique pra abrir o briefing.</p>
+      <ol>
+        <li class="now"><strong>Christmas Ticket · Øliver's + Coca-Cola</strong><div class="chips"><span class="chip date">Finalizar hoje, qui 03/12</span><a class="chip" href="#ticket">Ver briefing ↓</a></div></li>
+        <li><strong>Natal: peças com feedback</strong><div class="chips"><span class="chip date">Sex 04/12</span><a class="chip" href="#aj-itstime">"It's time": animar ↓</a><a class="chip" href="#aj-pedaco">"Um pedaço só?": refazer ↓</a><a class="chip" href="#aj-divida">"Dívida" de pizza ↓</a><a class="chip" href="#aj-sabores">Seleção de sabores ↓</a></div></li>
+        <li><strong>Engajado do Mês · edição especial de Natal</strong><div class="chips"><span class="chip date">Sex 04/12 · post na seg 07/12</span><a class="chip" href="#engajado">Ver briefing ↓</a></div></li>
+        <li><strong>Réveillon Araruama</strong><div class="chips"><span class="chip date">Sex 04/12</span><a class="chip" href="#reveillon-carrossel">Carrossel "Reservas abertas" ↓</a><a class="chip" href="#reveillon-kit">Kit da virada ↓</a></div></li>
+        <li><strong>Região Oceânica</strong><div class="chips"><span class="chip date">Até seg 07/12</span><a class="chip" href="#oceanica">Quadros e adesivo ↓</a><a class="chip" href="#oceanica-estaticos">Estáticos de tráfego ↓</a><a class="chip" href="#oceanica-giveaway">Giveaway ↓</a><a class="chip" href="#oceanica-impressos">Impressos ↓</a></div></li>
+        <li><strong>Expansão</strong><div class="chips"><span class="chip date">Até ter 15/12</span><a class="chip" href="#expansao">Estáticos e panfletos ↓</a></div></li>
+      </ol>
+      <p class="wait"><b>Em espera:</b> carrossel da dinâmica de Natal (depende da aprovação da Coca-Cola) e cardápio de salão (depende do envio do cardápio).</p>
+    </div>
+
     <p class="note" style="margin-top:26px"><strong>Clique em cada tarefa do prazo pra ir direto pro briefing.</strong> O que já foi entregue aparece com ✓ e minimizado; a página destaca só o que falta.</p>
     <div class="deadline">
       <div><b>30/11</b><em>seg</em><span class="ok">✓ Salão: uniformes, broche, pulseira e roleta</span><span class="ok">✓ Cartão de eventos Temakeria</span><span class="ok">✓ Uniforme de cozinha</span></div>
       <div><b>01/12</b><em>ter</em><span class="ok">✓ Outdoors da Região Oceânica</span><span class="ok">✓ Natal: Grinch e banners da Rabanada</span></div>
-      <div class="hoje"><b>02/12</b><em>hoje</em><a href="#natal">Natal: reajustes do "It's time" (animar), "Um pedaço só?" (refazer), "dívida" e seleção de sabores →</a></div>
-      <div><b>03/12</b><em>qui</em><a href="#ticket">Natal: Christmas Ticket, 2 artes com frente e verso →</a></div>
-      <div><b>04/12</b><em>sex</em><a href="#reveillon">Réveillon: carrossel "reservas abertas" →</a><a href="#reveillon">Réveillon: kit da virada →</a><span class="ok">✓ Réveillon: estáticos de topo</span></div>
+      <div class="hoje"><b>03/12</b><em>qui</em><a href="#ticket">Natal: Christmas Ticket, 2 artes com frente e verso →</a></div>
+      <div><b>04/12</b><em>sex</em><a href="#natal">Natal: reajustes do "It's time" (animar), "Um pedaço só?" (refazer), "dívida" e seleção de sabores →</a><a href="#engajado">Natal: Engajado do Mês →</a><a href="#reveillon">Réveillon: carrossel "reservas abertas" →</a><a href="#reveillon">Réveillon: kit da virada →</a><span class="ok">✓ Réveillon: estáticos de topo</span></div>
       <div><b>07/12</b><em>seg</em><a href="#oceanica">Região Oceânica: quadros, adesivo, estáticos, giveaway e impressos →</a></div>
       <div><b>15/12</b><em>ter</em><a href="#expansao">Expansão: base nova de estáticos →</a><a href="#expansao">Panfletos franqueado Øliver's, Ogro e Temakeria →</a><span>E tudo o que ainda estiver aberto</span></div>
       <div><b>Até 20/12</b><span>Tudo revisado e finalizado. Fechamento do ciclo e pagamento das peças</span></div>
@@ -202,7 +227,7 @@
 
     <nav class="index">
       <a href="#p1" style="--c:var(--olv)"><span class="num">01</span><span class="t">1ª leva · salão</span><span class="b">✓ Entregue · falta o cardápio de salão</span></a>
-      <a href="#natal" style="--c:var(--natal)"><span class="num">02</span><span class="t">Natal</span><span class="b">Reajustes 02/12 · ticket 03/12</span></a>
+      <a href="#natal" style="--c:var(--natal)"><span class="num">02</span><span class="t">Natal</span><span class="b">Ticket 03/12 · reajustes e Engajado 04/12</span></a>
       <a href="#outdoors" style="--c:var(--olv)"><span class="num">03</span><span class="t">Outdoors · Região Oceânica</span><span class="b">✓ Entregue</span></a>
       <a href="#reveillon" style="--c:var(--alert)"><span class="num">04</span><span class="t">Réveillon Araruama</span><span class="b">Carrossel de reservas e kit da virada · sex 04/12</span></a>
       <a href="#expansao" style="--c:var(--rob)"><span class="num">05</span><span class="t">Expansão</span><span class="b">Até ter 15/12</span></a>
@@ -273,7 +298,7 @@
   <div class="wrap">
     <span class="tag">Natal · Øliver's</span>
     <h2><span class="n">02</span>Campanha de Natal</h2>
-    <span class="key">✓ Grinch e banners da Rabanada entregues</span><span class="key hot">Em reajuste: "It's time", "Um pedaço só?", "dívida" e seleção de sabores</span><span class="key hot">Qui 03/12: Christmas Ticket</span>
+    <span class="key">✓ Grinch e banners da Rabanada entregues</span><span class="key hot">Em reajuste: "It's time", "Um pedaço só?", "dívida" e seleção de sabores</span><span class="key hot">Qui 03/12: Christmas Ticket</span><span class="key hot">Sex 04/12: reajustes e Engajado do Mês</span>
 
     <div class="deliv" style="margin-top:32px">
       <h3>Entregáveis</h3>
@@ -307,7 +332,7 @@
       </div>
 
       <div class="briefs">
-        <article class="brief">
+        <article id="aj-itstime" class="brief">
           <span class="bn">1</span>
           <h4>Carrossel 01 · "It's time"</h4><div class="chips" style="margin:-4px 0 10px"><span class="chip redo">Em reajuste · falta o movimento no vídeo</span></div>
           <p><b>Direção criativa:</b></p>
@@ -358,7 +383,7 @@
           <p class="obj"><b>Entrega final:</b> banner do iFood, banner + header da Accon e banner do 99Food.</p>
         </article>
 
-        <article class="brief">
+        <article id="aj-pedaco" class="brief">
           <span class="bn">4</span>
           <h4>Estático · "Um pedaço só?"</h4><div class="chips" style="margin:-4px 0 10px"><span class="chip redo">Refazer · ver feedback</span></div>
           <p><b>Conceito:</b> despertar a vontade de experimentar a Pizza de Rabanada.</p>
@@ -381,7 +406,7 @@
       <p class="intro">Peças do calendário de dezembro da Øliver's, fora a Pizza de Rabanada. Cada uma em feed, story e quadrado.</p>
 
       <div class="briefs">
-        <article class="brief">
+        <article id="aj-divida" class="brief">
           <span class="bn">5</span>
           <h4>Estático 01 · "dívida" de pizza</h4><div class="chips" style="margin:-4px 0 10px"><span class="chip redo">Em reajuste · ver feedback</span></div>
           <p><b>Conceito:</b> um post feito pra marcar aquela pessoa que está devendo um encontro ou uma pizza.</p>
@@ -396,7 +421,7 @@
           <div class="chips"><a class="chip" href="https://drive.google.com/file/d/1MUCYaxdpMY7P9nHMN4RHKyXp-K3YXg4i/view?usp=drive_link" target="_blank" rel="noopener">Foto em alta no Drive</a><span class="chip">4:5 · 9:16 · 1:1</span></div>
         </article>
 
-        <article class="brief">
+        <article id="aj-sabores" class="brief">
           <span class="bn">6</span>
           <h4>Estático 02 · seleção de sabores</h4><div class="chips" style="margin:-4px 0 10px"><span class="chip redo">Em reajuste · ver feedback</span></div>
           <p>Seguir a referência abaixo, feita <b>com fotos reais</b> dos nossos sabores. Os 5 sabores da seleção:</p>
@@ -410,6 +435,50 @@
           <div class="chips"><a class="chip" href="https://www.instagram.com/p/DgN7ujsAhBj/" target="_blank" rel="noopener">Referência no Instagram</a><a class="chip" href="https://drive.google.com/drive/folders/1CrOYF0wP39GcHZbH4PHardmHwdFMAAjN" target="_blank" rel="noopener">Drive: fotos dos sabores em alta</a><a class="chip" href="https://drive.google.com/drive/folders/1p4FHqXmrGno9tLXXfEY4yKoUHFeIobLY" target="_blank" rel="noopener">Drive: Rabanada</a></div>
         </article>
       </div>
+    </div>
+
+    <!-- ENGAJADO DO MÊS -->
+    <div class="sub" id="engajado">
+      <span class="tag">Øliver's · campanha do Instagram</span>
+      <h3 class="subh">Engajado do Mês · edição especial de Natal</h3>
+      <p class="intro">Carrossel de 3 telas. O conceito é <b>uma carta de Natal da Øliver's pra quem mais interage com a gente</b>: ela sai do envelope, revela os prêmios e mostra como pontuar.</p>
+      <div class="chips" style="margin-top:14px"><span class="chip date">Primeira versão sex 04/12</span><span class="chip">No ar seg 07/12</span><span class="chip">Feed 4:5 · 1080 × 1350</span></div>
+
+      <div class="briefs">
+        <article class="brief wide">
+          <span class="bn">1</span>
+          <h4>Capa</h4>
+          <p>Fundo xadrez, envelope creme aberto e a carta saindo dele. Carimbos no canto ("Natal Øliver's 2026" e a águia) e uma ou duas polaroids de pizza com clipe.</p>
+          <div class="copy"><div class="h">ENGAJADO DO MÊS</div><div class="s">Selo: <b>Edição especial de Natal</b><br>Destaque: <b>Os 3 mais engajados ganham prêmios especiais!</b><br>Interaja com a Øliver's, acumule pontos e concorra!</div></div>
+        </article>
+
+        <article class="brief wide">
+          <span class="bn">2</span>
+          <h4>Prêmios</h4>
+          <p>Fundo vermelho com a estrela verde e três selos picotados, um por prêmio. O 1º lugar é bem maior. Os itens dele entram em lista, com <b>estrelinhas de Natal no lugar dos marcadores</b>.</p>
+          <div class="copy"><div class="h">QUANTO MAIS VOCÊ INTERAGE, MAIS GANHA!</div><div class="s"><b>O 1º lugar ganha:</b><br>★ Rodízio para 2 pessoas (com 1 bebida por pessoa)<br>★ 1 pizza salgada grande + 1 Pizza de Rabanada média no delivery<br>★ Cupom de R$ 20 OFF no delivery<br><b>2º lugar:</b> 1 Pizza de Rabanada média no delivery<br><b>3º lugar:</b> cupom de R$ 30 OFF no delivery</div></div>
+        </article>
+
+        <article class="brief wide">
+          <span class="bn">3</span>
+          <h4>Como pontuar</h4>
+          <p>Volta à carta, em close. Cada interação em uma tira de papel, com ícone simples e os pontos em um carimbo. É a tela mais limpa.</p>
+          <div class="copy"><div class="h">COMENTE, COMPARTILHE E PARTICIPE!</div><div class="s">Comentários: <b>10 pontos</b><br>Repost nos Stories: <b>15 pontos</b><br>Respostas aos Stories: <b>10 pontos</b><br>Marcação de amigos: <b>10 pontos</b><br>Confira todas as regras na legenda e comece a acumular pontos!<br><b>DESAFIO LANÇADO!</b></div></div>
+        </article>
+      </div>
+
+      <div class="mock">
+        <h3>Direção de arte</h3>
+        <p>• <b>Estilo:</b> colagem de papelaria natalina, tátil e elegante, com papéis texturizados, sombra e leve rotação.<br>• <b>Cores:</b> vermelho profundo, verde-pinheiro e creme, com textos em preto ou vermelho e toques de dourado.<br>• <b>Tipografia:</b> Baskervville nos títulos, Geist nas informações e máquina de escrever só em detalhes curtos.<br>• <b>Marca:</b> logo completa, com a águia, que também vira carimbo e selo.<br>• <b>Fotos:</b> só fotos reais da Øliver's nas polaroids, sem rosto de cliente.<br>• <b>Continuidade:</b> um elemento atravessa o corte entre as telas (xadrez, fita ou ponta do envelope).</p>
+        <p><b>Cuidados:</b> a leitura no celular vem primeiro. Elegante e divertida, sem ficar infantil. "Øliver's" sempre com Ø. Não usar "grátis" nem "desconto", nem incluir informação além destes textos.</p>
+      </div>
+
+      <h3 style="margin-top:36px">Referências · linguagem, sem copiar a composição</h3>
+      <div class="gallery">
+        <figure><img src="natal/engajado/ref-dear-santa.jpg" alt="Referência: carta Dear Santa saindo do envelope sobre fundo xadrez" loading="lazy"><figcaption><b>Carta de Natal.</b> Fundo xadrez, envelope, carimbos, polaroids e clipe.</figcaption></figure>
+        <figure><img src="natal/engajado/ref-colecao-natal.jpg" alt="Referência: selo picotado sobre estrela verde e fundo vermelho" loading="lazy"><figcaption><b>Coleção Natal.</b> Vermelho e verde chapados, estrela gigante e papel picotado de selo.</figcaption></figure>
+      </div>
+      <div class="chips" style="margin-top:14px"><a class="chip" href="https://drive.google.com/drive/folders/1aM282I3mEtP2_VOm5XUV4Cnn738Sm-70" target="_blank" rel="noopener">Drive: melhores mídias</a><a class="chip" href="https://drive.google.com/drive/folders/1p4FHqXmrGno9tLXXfEY4yKoUHFeIobLY" target="_blank" rel="noopener">Drive: Pizza de Rabanada</a></div>
     </div>
 
     <!-- CHRISTMAS TICKET -->
